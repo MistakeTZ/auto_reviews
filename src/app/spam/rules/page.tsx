@@ -1676,7 +1676,23 @@ export default function SpamRulesPage() {
 
                           {expandedRules[rule.id] && (
                             <div className="space-y-1.5 pl-2 mt-2 max-h-48 overflow-y-auto scrollbar-thin pr-1">
-                              {rule.chats?.map((c) => (
+                              {(rule.chats
+                                ? [...rule.chats].sort((a, b) => {
+                                    if (a.is_active !== b.is_active) {
+                                      return a.is_active ? -1 : 1;
+                                    }
+                                    if (a.last_sent_at && b.last_sent_at) {
+                                      return (
+                                        new Date(b.last_sent_at).getTime() -
+                                        new Date(a.last_sent_at).getTime()
+                                      );
+                                    }
+                                    if (a.last_sent_at) return -1;
+                                    if (b.last_sent_at) return 1;
+                                    return 0;
+                                  })
+                                : []
+                              ).map((c) => (
                                 <div
                                   key={c.id}
                                   className="flex items-center justify-between gap-2 p-1.5 sm:p-2 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100/50 transition-colors"

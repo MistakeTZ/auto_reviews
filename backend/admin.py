@@ -22,6 +22,7 @@ from database.models import (
     SpamRuleTemplate,
     SpamSentMessage,
     SpamLastFetchedEventTime,
+    SpamRuleChat,
 )
 
 logger = logging.getLogger("uvicorn.error")
@@ -369,6 +370,37 @@ class SpamRuleAdmin(ModelView, model=SpamRule):
     page_size_options = [25, 50, 100, 200]
 
 
+class SpamRuleChatAdmin(ModelView, model=SpamRuleChat):
+    column_list = [
+        SpamRuleChat.id,
+        SpamRuleChat.rule_id,
+        SpamRuleChat.chat_id,
+        SpamRuleChat.client_name,
+        SpamRuleChat.reply_sign,
+        SpamRuleChat.is_active,
+        SpamRuleChat.last_sent_at,
+        SpamRuleChat.last_sent_message_timestamp,
+    ]
+    column_searchable_list = [
+        SpamRuleChat.chat_id,
+        SpamRuleChat.client_name,
+        SpamRuleChat.reply_sign,
+    ]
+    column_sortable_list = [
+        SpamRuleChat.id,
+        SpamRuleChat.rule_id,
+        SpamRuleChat.chat_id,
+        SpamRuleChat.is_active,
+        SpamRuleChat.last_sent_at,
+    ]
+    column_default_sort = (SpamRuleChat.id, True)
+    form_excluded_columns = [SpamRuleChat.rule]
+    name = "Spam Rule Chat"
+    name_plural = "Spam Rule Chats"
+    page_size = 50
+    page_size_options = [25, 50, 100, 200]
+
+
 class SpamMessageTemplateAdmin(ModelView, model=SpamMessageTemplate):
     column_list = [
         SpamMessageTemplate.id,
@@ -478,6 +510,7 @@ def setup_admin(app):
     admin.add_view(NotificationMethodAdmin)
     admin.add_view(PaymentAdmin)
     admin.add_view(SpamRuleAdmin)
+    admin.add_view(SpamRuleChatAdmin)
     admin.add_view(SpamMessageTemplateAdmin)
     admin.add_view(SpamRuleTemplateAdmin)
     admin.add_view(SpamSentMessageAdmin)

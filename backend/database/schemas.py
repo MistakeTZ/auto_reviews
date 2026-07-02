@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 from typing import Optional, List
 from datetime import datetime
 
@@ -328,6 +328,22 @@ class SpamRule(SpamRuleBase):
 
     class Config:
         from_attributes = True
+
+    @field_validator("chats", mode="after")
+    @classmethod
+    def sort_chats(cls, v: List[SpamRuleChat]) -> List[SpamRuleChat]:
+        if not v:
+            return v
+
+        def sort_key(chat: SpamRuleChat):
+            is_active_key = -1 if chat.is_active else 0
+            if chat.last_sent_at:
+                sent_time_key = -chat.last_sent_at.timestamp()
+            else:
+                sent_time_key = float("inf")
+            return (is_active_key, sent_time_key)
+
+        return sorted(v, key=sort_key)
 
 
 class SpamSentMessage(BaseModel):
