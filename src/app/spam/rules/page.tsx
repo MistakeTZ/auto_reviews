@@ -242,10 +242,24 @@ export default function SpamRulesPage() {
   const handleCreateOrUpdateRule = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    let finalChats = [...selectedChats];
     if (editingRuleId) {
       if (!chatId.trim()) return;
     } else {
-      if (selectedChats.length === 0) {
+      if (isManualInput && chatId.trim()) {
+        let normalized = chatId.trim();
+        if (!normalized.startsWith("1:")) {
+          normalized = `1:${normalized}`;
+        }
+        if (!finalChats.some((c) => c.chatID === normalized)) {
+          finalChats.push({
+            chatID: normalized,
+            clientName: clientName || "Покупатель",
+          });
+        }
+      }
+
+      if (finalChats.length === 0) {
         alert(t("spam.noChatsSelected"));
         return;
       }
@@ -293,15 +307,9 @@ export default function SpamRulesPage() {
       let payload: Record<string, unknown> = {};
 
       if (editingRuleId) {
-        let finalChatId = chatId.trim();
-        if (!finalChatId.startsWith("1:")) {
-          finalChatId = `1:${finalChatId}`;
-        }
         url = `${API_URL}/chats/rules/${editingRuleId}`;
         method = "PUT";
         payload = {
-          chat_id: finalChatId,
-          client_name: clientName || null,
           frequency_type: finalFreqType,
           interval_days: finalIntervalDays,
           send_hours: finalSendHours,
@@ -314,7 +322,7 @@ export default function SpamRulesPage() {
         url = `${API_URL}/chats/rules/bulk`;
         method = "POST";
         payload = {
-          chats: selectedChats.map((c) => ({
+          chats: finalChats.map((c) => ({
             chat_id: c.chatID,
             client_name: c.clientName || null,
           })),
@@ -1363,9 +1371,12 @@ export default function SpamRulesPage() {
                     disabled={
                       savingRule ||
                       (editingRuleId
-                        ? !chatId.trim() ||
-                          (isManualInput && (validatingChat || !clientName))
-                        : selectedChats.length === 0)
+                        ? false
+                        : selectedChats.length === 0 &&
+                          (!isManualInput ||
+                            !chatId.trim() ||
+                            validatingChat ||
+                            !clientName))
                     }
                     className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm active:scale-95 disabled:opacity-50 disabled:pointer-events-none"
                   >

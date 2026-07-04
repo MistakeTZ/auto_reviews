@@ -446,8 +446,9 @@ async def update_spam_rule(
         )
         chats = await fetch_wb_chats(token)
         found = False
+        chat_id_to_find = (rule_in.chat_id or db_rule.chat_id or "").strip()
         for chat in chats:
-            if chat.get("chatID") == rule_in.chat_id.strip():
+            if chat_id_to_find and chat.get("chatID") == chat_id_to_find:
                 rule_in.last_sent_message_timestamp = chat.get("lastMessage", {}).get(
                     "addTimestamp", 0
                 )
@@ -456,7 +457,7 @@ async def update_spam_rule(
         if not found:
             logger.warning(
                 "Could not find chat with chatID: %s while updating rule_id: %s",
-                rule_in.chat_id,
+                chat_id_to_find,
                 rule_id,
             )
             rule_in.last_sent_message_timestamp = 0
