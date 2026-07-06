@@ -243,9 +243,7 @@ export default function SpamRulesPage() {
     e.preventDefault();
 
     let finalChats = [...selectedChats];
-    if (editingRuleId) {
-      if (!chatId.trim()) return;
-    } else {
+    if (!editingRuleId) {
       if (isManualInput && chatId.trim()) {
         let normalized = chatId.trim();
         if (!normalized.startsWith("1:")) {
