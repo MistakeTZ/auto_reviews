@@ -71,7 +71,7 @@ class SpamService:
 
                 chat = chats_by_id.get(rule_chat.chat_id)
                 if not chat:
-                    continue
+                    chat = {}
 
                 last_msg = chat.get("lastMessage") or {}
                 last_msg_ts = last_msg.get("addTimestamp")
