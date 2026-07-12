@@ -1,3 +1,4 @@
+import asyncio
 import random
 import logging
 from datetime import datetime, timezone, timedelta
@@ -138,10 +139,28 @@ class SpamService:
                     )
                     continue
 
+                async def attempt_send(attempt: int) -> dict:
+                    try:
+                        result = await self.wb.send_message(
+                            token, reply_sign, rendered_text
+                        )
+                        return result
+                    except Exception as exc:
+                        logger.warning(
+                            "Attempt %s failed sending spam message to chat %s: %s",
+                            attempt,
+                            rule_chat.chat_id,
+                            exc,
+                        )
+                        raise
+
                 try:
-                    result = await self.wb.send_message(
-                        token, reply_sign, rendered_text
-                    )
+                    try:
+                        result = await attempt_send(1)
+                    except Exception:
+                        await asyncio.sleep(5)
+                        result = await attempt_send(2)
+
                     add_time = result.get("addTime")
 
                     crud.log_spam_sent_message(
@@ -159,10 +178,10 @@ class SpamService:
                         "Successfully sent spam message to chat %s",
                         rule_chat.chat_id,
                     )
-                except Exception as e:
+                except Exception:
                     rule_chat.last_sent_message_timestamp = -1
                     db.commit()
                     logger.exception(
-                        "Error sending message for chat %s",
+                        "Failed to send spam message after retry for chat %s",
                         rule_chat.chat_id,
                     )
