@@ -71,6 +71,11 @@ class SpamService:
 
                 chat = chats_by_id.get(rule_chat.chat_id)
                 if not chat:
+                    logger.warning(
+                        "Chat %s not found in fetched chats for user %s",
+                        rule_chat.chat_id,
+                        user.id,
+                    )
                     chat = {}
 
                 last_msg = chat.get("lastMessage") or {}
@@ -83,8 +88,7 @@ class SpamService:
                     and not rule.spam_endlessly
                 ):
                     logger.info(
-                        "Reconciliation: Pausing spam rule %s chat %s due to unexpected buyer message",
-                        rule.id,
+                        "Reconciliation: Pausing spam chat %s due to unexpected buyer message",
                         rule_chat.chat_id,
                     )
                     rule_chat.is_active = False
@@ -114,6 +118,7 @@ class SpamService:
                         candidate_templates.append(t)
 
                 if not candidate_templates:
+                    logger.info("No candidates for rule chat %s", rule_chat.chat_id)
                     continue
 
                 selected_template = random.choice(candidate_templates)
@@ -128,8 +133,7 @@ class SpamService:
 
                 if not reply_sign:
                     logger.error(
-                        "Cannot send message for rule %s chat %s: reply_sign is missing",
-                        rule.id,
+                        "Cannot send message for chat %s: reply_sign is missing",
                         rule_chat.chat_id,
                     )
                     continue
@@ -152,16 +156,13 @@ class SpamService:
                     db.commit()
 
                     logger.info(
-                        "Successfully sent spam message to chat %s (rule %s)",
+                        "Successfully sent spam message to chat %s",
                         rule_chat.chat_id,
-                        rule.id,
                     )
                 except Exception as e:
                     rule_chat.last_sent_message_timestamp = -1
                     db.commit()
-                    logger.error(
-                        "Error sending message for rule %s chat %s: %s",
-                        rule.id,
+                    logger.exception(
+                        "Error sending message for chat %s",
                         rule_chat.chat_id,
-                        e,
                     )
