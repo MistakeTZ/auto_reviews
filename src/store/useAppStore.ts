@@ -65,6 +65,7 @@ interface AppState {
   hasLoadedProfile: boolean;
   jwtToken: string | null;
   apiToken: string | null;
+  cabinet: string | null;
   userName: string | null;
   userUuid: string | null;
   language: "en" | "ru";
@@ -135,6 +136,7 @@ export const useAppStore = create<AppState>()(
       hasLoadedProfile: false,
       jwtToken: null,
       apiToken: null,
+      cabinet: null,
       userName: null,
       userUuid: null,
       language: "ru",
@@ -173,6 +175,7 @@ export const useAppStore = create<AppState>()(
           hasLoadedProfile: false,
           jwtToken: null,
           apiToken: null,
+          cabinet: null,
           userName: null,
           userUuid: null,
           reviews: [],
@@ -219,6 +222,7 @@ export const useAppStore = create<AppState>()(
             );
             set({
               apiToken: hasApiToken ? "****************" : null,
+              cabinet: data.cabinet || "wb",
               hasWbChatApiToken: hasChatToken,
               notifyAnswersInChats: Boolean(
                 data.notify_answers_in_chats ?? true,
@@ -788,6 +792,7 @@ export const useAppStore = create<AppState>()(
         jwtToken: state.jwtToken,
         language: state.language,
         apiToken: state.apiToken,
+        cabinet: state.cabinet,
       }),
     },
   ),

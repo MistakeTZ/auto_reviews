@@ -11,10 +11,22 @@ logger.setLevel(logging.INFO)
 
 class ChatProcessor:
     def __init__(self, api_key):
-        self.headers = {
-            "Authorization": api_key,
-            "Content-Type": "application/json",
-        }
+        self.api_key = api_key
+        self.is_ozon = ":" in api_key if api_key else False
+        if self.is_ozon:
+            parts = api_key.split(":")
+            self.client_id = parts[0].strip()
+            self.ozon_api_key = parts[1].strip()
+            self.headers = {
+                "Client-Id": self.client_id,
+                "Api-Key": self.ozon_api_key,
+                "Content-Type": "application/json",
+            }
+        else:
+            self.headers = {
+                "Authorization": api_key,
+                "Content-Type": "application/json",
+            }
 
     async def __aenter__(self):
         return self
@@ -31,7 +43,8 @@ class ChatProcessor:
                 # WB often returns empty body on success for write endpoints.
                 return {}
             logger.warning(
-                "[wb] non-json %s response status=%s url=%s body=%s",
+                "[%s] non-json %s response status=%s url=%s body=%s",
+                "ozon" if self.is_ozon else "wb",
                 method,
                 response.status,
                 url,
@@ -43,7 +56,8 @@ class ChatProcessor:
             }
         except Exception as exc:
             logger.warning(
-                "[wb] failed to parse %s response status=%s url=%s: %s",
+                "[%s] failed to parse %s response status=%s url=%s: %s",
+                "ozon" if self.is_ozon else "wb",
                 method,
                 response.status,
                 url,
@@ -75,6 +89,54 @@ class ChatProcessor:
         take: int = 2,
         skip: int = 0,
     ) -> List[Dict]:
+        if self.is_ozon:
+            payload = {
+                "filter": {},
+                "limit": take,
+                "offset": skip
+            }
+            if is_answered is False:
+                payload["filter"]["show_without_response"] = True
+
+            res = await self._post("https://api-seller.ozon.ru/v1/review/list", json_data=payload)
+            if not isinstance(res, dict) or "reviews" not in res:
+                return []
+
+            reviews = res.get("reviews") or []
+            result = []
+            for r in reviews:
+                sku = r.get("sku") or 0
+                comment = r.get("comment") or {}
+                comment_text = comment.get("text") if isinstance(comment, dict) else None
+
+                # Double check is_answered matching
+                if is_answered is True and not comment_text:
+                    continue
+                if is_answered is False and comment_text:
+                    continue
+
+                mapped = {
+                    "id": str(r.get("review_id") or ""),
+                    "answer": {
+                        "text": comment_text,
+                        "editable": False
+                    } if comment_text else None,
+                    "productDetails": {
+                        "nmId": sku,
+                        "productName": f"SKU {sku}"
+                    },
+                    "productValuation": int(r.get("rating") or 0),
+                    "text": str(r.get("text") or ""),
+                    "createdDate": str(r.get("created_at") or ""),
+                    "userName": str(r.get("author_name") or ""),
+                    "pros": str(r.get("pros") or ""),
+                    "cons": str(r.get("cons") or ""),
+                    "photoLinks": r.get("photos") or [],
+                    "video": r.get("video")
+                }
+                result.append(mapped)
+            return result
+
         if is_answered == "all":
             answered = await self.get_feedbacks(is_answered=True, take=take, skip=skip)
             await asyncio.sleep(0.5)
@@ -92,6 +154,36 @@ class ChatProcessor:
         return res.get("data", {}).get("feedbacks", []) if isinstance(res, dict) else []
 
     async def get_feedback(self, feedback_id: str) -> Dict:
+        if self.is_ozon:
+            res = await self._post("https://api-seller.ozon.ru/v1/review/info", json_data={"review_id": feedback_id})
+            if not isinstance(res, dict):
+                return {}
+
+            r = res.get("review") or res
+            sku = r.get("sku") or 0
+            comment = r.get("comment") or {}
+            comment_text = comment.get("text") if isinstance(comment, dict) else None
+
+            return {
+                "id": str(r.get("review_id") or ""),
+                "answer": {
+                    "text": comment_text,
+                    "editable": False
+                } if comment_text else None,
+                "productDetails": {
+                    "nmId": sku,
+                    "productName": f"SKU {sku}"
+                },
+                "productValuation": int(r.get("rating") or 0),
+                "text": str(r.get("text") or ""),
+                "createdDate": str(r.get("created_at") or ""),
+                "userName": str(r.get("author_name") or ""),
+                "pros": str(r.get("pros") or ""),
+                "cons": str(r.get("cons") or ""),
+                "photoLinks": r.get("photos") or [],
+                "video": r.get("video")
+            }
+
         url = "https://feedbacks-api.wildberries.ru/api/v1/feedback"
         res = await self._get(url, params={"id": feedback_id})
         if not isinstance(res, dict):
@@ -118,6 +210,50 @@ class ChatProcessor:
         take: int = 50,
         skip: int = 0,
     ) -> List[Dict]:
+        if self.is_ozon:
+            status_filter = "ANSWERED" if is_answered else "NEW"
+            payload = {
+                "filter": {
+                    "status": status_filter
+                },
+                "limit": take
+            }
+            res = await self._post("https://api-seller.ozon.ru/v1/question/list", json_data=payload)
+            if not isinstance(res, dict) or "questions" not in res:
+                return []
+
+            questions = res.get("questions") or []
+            result = []
+            for q in questions:
+                q_id = str(q.get("question_id") or "")
+                sku = q.get("sku") or 0
+
+                answer_text = None
+                if status_filter == "ANSWERED":
+                    answers_res = await self._post("https://api-seller.ozon.ru/v1/question/answer/list", json_data={"question_id": q_id, "sku": int(sku)})
+                    if isinstance(answers_res, dict) and "answers" in answers_res:
+                        answers = answers_res.get("answers") or []
+                        if answers:
+                            answer_text = answers[0].get("text")
+
+                mapped = {
+                    "id": q_id,
+                    "productDetails": {
+                        "nmId": sku,
+                        "productName": f"SKU {sku}"
+                    },
+                    "text": str(q.get("text") or ""),
+                    "createdDate": str(q.get("created_at") or ""),
+                    "answer": {
+                        "text": answer_text,
+                        "editable": True
+                    } if answer_text else None,
+                    "state": str(q.get("status") or "none"),
+                    "userName": "Customer"
+                }
+                result.append(mapped)
+            return result
+
         url = "https://feedbacks-api.wildberries.ru/api/v1/questions"
         res = await self._get(
             url,
@@ -146,6 +282,18 @@ class ChatProcessor:
         text: str,
         only_post: bool = False,
     ) -> Dict:
+        if self.is_ozon:
+            url = "https://api-seller.ozon.ru/v1/review/comment/create"
+            payload = {
+                "mark_review_as_processed": True,
+                "review_id": feedback_id,
+                "text": text
+            }
+            res = await self._post(url, json_data=payload)
+            if isinstance(res, dict) and "comment_id" in res:
+                return True
+            return res
+
         text = (
             text.replace("\\n", "\n")
             .replace("\\r", "\r")
@@ -186,14 +334,34 @@ class ChatProcessor:
         return last_response
 
     async def answer_question(
-        self, question_id: str, text: str, state: str = "none"
+        self, question_id: str, text: str, state: str = "none", sku: Optional[str] = None
     ) -> Dict:
+        if self.is_ozon:
+            url = "https://api-seller.ozon.ru/v1/question/answer/create"
+            payload = {
+                "question_id": question_id,
+                "sku": int(sku) if sku else 0,
+                "text": text
+            }
+            res = await self._post(url, json_data=payload)
+            if isinstance(res, dict) and not res.get("error") and not res.get("errors"):
+                return True
+            return res
+
         url = "https://feedbacks-api.wildberries.ru/api/v1/questions"
         payload = {"id": question_id, "answer": {"text": text}, "state": state}
         res = await self._patch(url, json_data=payload)
         return res if isinstance(res, dict) else {"raw": res}
 
     async def get_count_unanswered_questions(self) -> int:
+        if self.is_ozon:
+            res = await self._post("https://api-seller.ozon.ru/v1/question/count", json_data={})
+            if isinstance(res, dict):
+                result = res.get("result") or res
+                if isinstance(result, dict):
+                    return int(result.get("new") or result.get("unprocessed") or 0)
+            return 0
+
         url = "https://feedbacks-api.wildberries.ru/api/v1/questions/count-unanswered"
         res = await self._get(url)
         if isinstance(res, dict):
@@ -201,6 +369,19 @@ class ChatProcessor:
         return 0
 
     async def get_count_unanswered_feedbacks(self) -> int:
+        if self.is_ozon:
+            res = await self._post("https://api-seller.ozon.ru/v2/review/count", json_data={})
+            if not isinstance(res, dict) or ("counts" not in res and "error" in res):
+                res = await self._post("https://api-seller.ozon.ru/v1/review/count", json_data={})
+
+            if isinstance(res, dict) and "counts" in res:
+                counts = res.get("counts") or []
+                for item in counts:
+                    status = str(item.get("status") or "").lower()
+                    if status in ("new", "waiting_for_reply", "unprocessed", "unanswered"):
+                        return int(item.get("count") or 0)
+            return 0
+
         url = "https://feedbacks-api.wildberries.ru/api/v1/feedbacks/count-unanswered"
         res = await self._get(url)
         if isinstance(res, dict):
@@ -212,6 +393,16 @@ class ChatProcessor:
         nm_ids: List[int],
         take: int = 10000,
     ) -> List[Dict]:
+        if self.is_ozon:
+            all_questions = []
+            for is_answered in (True, False):
+                questions = await self.get_questions(is_answered=is_answered, take=take)
+                for q in questions:
+                    sku = q.get("productDetails", {}).get("nmId")
+                    if sku in nm_ids or str(sku) in [str(x) for x in nm_ids]:
+                        all_questions.append(q)
+            return all_questions
+
         url = "https://feedbacks-api.wildberries.ru/api/v1/questions"
         all_questions: List[Dict] = []
         for nm_id in nm_ids:

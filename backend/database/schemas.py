@@ -18,6 +18,7 @@ class UserCreate(UserBase):
 class User(UserBase):
     id: int
     wb_api_token: Optional[str] = None
+    cabinet: Optional[str] = "wb"
     sid: Optional[str] = None
     uuid: str
     subscription_expires_at: Optional[datetime] = None
@@ -47,6 +48,7 @@ class User(UserBase):
 
 class UserPublic(UserBase):
     id: int
+    cabinet: Optional[str] = "wb"
     sid: Optional[str] = None
     uuid: str
     subscription_expires_at: Optional[datetime] = None

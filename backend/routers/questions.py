@@ -210,6 +210,7 @@ async def reply_to_question(
             question_id=db_question.wb_question_id,
             text=reply_text,
             state=state,
+            sku=db_question.nm_id,
         )
         if isinstance(res, dict) and (
             res.get("error") or res.get("errors") or res.get("status", 200) >= 400

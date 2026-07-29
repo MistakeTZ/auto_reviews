@@ -22,6 +22,7 @@ class User(Base):
     hashed_password = Column(String)
     name = Column(String)
     wb_api_token = Column(String, nullable=True)
+    cabinet = Column(String, default="wb", nullable=False, server_default="wb")
     sid = Column(String, nullable=True, index=True)
     uuid = Column(String, unique=True, default=lambda: str(uuid.uuid4()))
     wb_chat_api_token = Column(String, nullable=True)

@@ -24,6 +24,36 @@ class TokenUpdate(BaseModel):
 def check_token(token: str, db: Session) -> bool:
     if token is None or token.strip() == "":
         return {"error": "Токен пустой"}
+
+    if ":" in token and "." not in token:
+        # Check Ozon token
+        parts = token.split(":")
+        if len(parts) != 2:
+            return {"error": "Неверный формат Ozon ключа. Ожидается Client-Id:Api-Key"}
+        client_id = parts[0].strip()
+        api_key = parts[1].strip()
+        if not client_id or not api_key:
+            return {"error": "Client-Id или Api-Key не могут быть пустыми"}
+
+        sid = f"ozon_{client_id}"
+        user = crud.get_user_by_sid(db, sid=sid)
+        if user:
+            return {"error": "Данный кабинет уже привязан к другому аккаунту"}
+
+        url = "https://api-seller.ozon.ru/v1/review/count"
+        headers = {
+            "Client-Id": client_id,
+            "Api-Key": api_key,
+            "Content-Type": "application/json"
+        }
+        try:
+            response = requests.post(url, headers=headers, json={})
+            if response.status_code in (401, 403):
+                return {"error": "Недействительные учетные данные Ozon (Client-Id или Api-Key не верны)"}
+            return {"ok": True, "sid": sid, "is_ozon": True}
+        except Exception as e:
+            return {"error": f"Ошибка проверки Ozon ключа: {str(e)}"}
+
     if "." not in token:
         return {"error": "Токен недействителен"}
     jwt = token.split(".")[1]
@@ -92,11 +122,16 @@ async def update_token(
             status_code=401,
             detail=checked_token.get("error"),
         )
+    
+    is_ozon = checked_token.get("is_ozon", False)
+    cabinet = "ozon" if is_ozon else "wb"
+    
     updated_user = crud.update_user_token(
         db,
         user_id=current_user.id,
         token=token_data.token,
         sid=checked_token.get("sid"),
+        cabinet=cabinet
     )
     if not updated_user:
         raise HTTPException(
@@ -104,12 +139,13 @@ async def update_token(
             detail="User not found",
         )
 
-    await sync_user_products(
-        database.SessionLocal,
-        updated_user.id,
-        token_data.token,
-        True,
-    )
+    if cabinet != "ozon":
+        await sync_user_products(
+            database.SessionLocal,
+            updated_user.id,
+            token_data.token,
+            True,
+        )
 
     return {"ok": True, "message": "Token updated successfully"}
 

@@ -160,6 +160,7 @@ class QuestionController:
                         question_id=question.wb_question_id,
                         text=text,
                         state=state or "none",
+                        sku=question.nm_id,
                     )
 
                 if isinstance(res, dict) and (

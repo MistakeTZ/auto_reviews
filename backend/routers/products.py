@@ -22,6 +22,8 @@ async def read_products(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(check_active_subscription),
 ):
+    if current_user.cabinet == "ozon":
+        return {}
     rows = crud.get_nm_ids(db, current_user.id)
     if not rows:
         synced = await sync_user_products(

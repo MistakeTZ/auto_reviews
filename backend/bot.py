@@ -266,6 +266,7 @@ async def handle_tg_callback_query(
                     question_id=question.wb_question_id,
                     text=reply_text,
                     state=reply_state,
+                    sku=question.nm_id,
                 )
                 if _is_wb_error_response(res):
                     error_msg = (
@@ -390,6 +391,7 @@ async def handle_max_callback_query(
                     question_id=question.wb_question_id,
                     text=reply_text,
                     state=reply_state,
+                    sku=question.nm_id,
                 )
                 if _is_wb_error_response(res):
                     error_msg = (

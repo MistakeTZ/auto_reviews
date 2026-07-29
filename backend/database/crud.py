@@ -129,11 +129,12 @@ def create_user(db: Session, user: schemas.UserCreate):
     return db_user
 
 
-def update_user_token(db: Session, user_id: int, token: str, sid: Optional[str] = None):
+def update_user_token(db: Session, user_id: int, token: str, sid: Optional[str] = None, cabinet: str = "wb"):
     db_user = get_user(db, user_id)
     if db_user:
         db_user.wb_api_token = token
         db_user.sid = sid
+        db_user.cabinet = cabinet
 
         # Trial starts after token input
         if not db_user.trial_activated:

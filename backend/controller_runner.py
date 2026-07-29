@@ -40,6 +40,15 @@ class ControllerRunner:
                         "ALTER TABLE spam_rules ADD COLUMN reply_sign VARCHAR"
                     )
                     conn.commit()
+
+                user_columns = {
+                    col.get("name") for col in inspector.get_columns("users")
+                }
+                if "cabinet" not in user_columns:
+                    conn.exec_driver_sql(
+                        "ALTER TABLE users ADD COLUMN cabinet VARCHAR DEFAULT 'wb'"
+                    )
+                    conn.commit()
         except Exception as e:
             logger.warning("Migration warning: %s", e)
 

@@ -26,6 +26,7 @@ type QuestionAnswerMode = "none" | "manual" | "confirm" | "auto";
 
 export default function SettingsPage() {
   const apiToken = useAppStore((state) => state.apiToken);
+  const cabinet = useAppStore((state) => state.cabinet);
   const setToken = useAppStore((state) => state.setToken);
   const fetchMe = useAppStore((state) => state.fetchMe);
   const jwtToken = useAppStore((state) => state.jwtToken);
@@ -240,7 +241,10 @@ export default function SettingsPage() {
           {apiToken ? (
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100/60 text-xs font-extrabold tracking-tight shrink-0 w-fit">
               <CheckCircle2 size={14} className="text-emerald-600" />
-              <span>{t("settings.apiConnectedSuccess")}</span>
+              <span>
+                {t("settings.apiConnectedSuccess")}{" "}
+                {cabinet === "ozon" ? "(Ozon)" : "(Wildberries)"}
+              </span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-100 text-xs font-extrabold tracking-tight shrink-0 w-fit">
