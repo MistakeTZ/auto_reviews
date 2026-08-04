@@ -159,8 +159,11 @@ async def validate_chat_id(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Chat ID cannot be empty.",
         )
-    if not chat_id.startswith("1:"):
-        chat_id = f"1:{chat_id.strip()}"
+    if current_user.cabinet != "ozon":
+        if not chat_id.startswith("1:"):
+            chat_id = f"1:{chat_id.strip()}"
+    else:
+        chat_id = chat_id.strip()
     chats = await fetch_wb_chats(token)
     for chat in chats:
         if chat.get("chatID") == chat_id.strip():
@@ -301,11 +304,14 @@ async def create_spam_rules_bulk(
     # 2. Add all selected chats as SpamRuleChat relations
     for chat_input in bulk_input.chats:
         chat_id_stripped = chat_input.chat_id.strip()
-        final_chat_id = (
-            chat_id_stripped
-            if chat_id_stripped.startswith("1:")
-            else f"1:{chat_id_stripped}"
-        )
+        if current_user.cabinet != "ozon":
+            final_chat_id = (
+                chat_id_stripped
+                if chat_id_stripped.startswith("1:")
+                else f"1:{chat_id_stripped}"
+            )
+        else:
+            final_chat_id = chat_id_stripped
 
         reply_sign = chat_input.reply_sign
         client_name = chat_input.client_name
@@ -323,9 +329,10 @@ async def create_spam_rules_bulk(
                 )
 
         if not reply_sign:
+            cabinet_name = "Ozon" if current_user.cabinet == "ozon" else "Wildberries"
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Could not retrieve replySign for Chat ID {final_chat_id}. Please check if the Chat ID exists on Wildberries.",
+                detail=f"Could not retrieve replySign for Chat ID {final_chat_id}. Please check if the Chat ID exists on {cabinet_name}.",
             )
 
         chat_rel = models.SpamRuleChat(
@@ -428,11 +435,14 @@ async def add_chats_to_rule(
 
     for chat_input in input_data.chats:
         chat_id_stripped = chat_input.chat_id.strip()
-        final_chat_id = (
-            chat_id_stripped
-            if chat_id_stripped.startswith("1:")
-            else f"1:{chat_id_stripped}"
-        )
+        if current_user.cabinet != "ozon":
+            final_chat_id = (
+                chat_id_stripped
+                if chat_id_stripped.startswith("1:")
+                else f"1:{chat_id_stripped}"
+            )
+        else:
+            final_chat_id = chat_id_stripped
 
         # Check if chat already exists in this rule
         exists = (
@@ -462,9 +472,10 @@ async def add_chats_to_rule(
                 )
 
         if not reply_sign:
+            cabinet_name = "Ozon" if current_user.cabinet == "ozon" else "Wildberries"
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Could not retrieve replySign for Chat ID {final_chat_id}. Please check if the Chat ID exists on Wildberries.",
+                detail=f"Could not retrieve replySign for Chat ID {final_chat_id}. Please check if the Chat ID exists on {cabinet_name}.",
             )
 
         chat_rel = models.SpamRuleChat(
@@ -537,9 +548,10 @@ async def update_spam_rule(
                 logger.error(f"Failed to fetch replySign during rule update: {e}")
 
         if not rule_in.reply_sign:
+            cabinet_name = "Ozon" if current_user.cabinet == "ozon" else "Wildberries"
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Could not retrieve replySign for the new Chat ID. Please check if the Chat ID exists on Wildberries.",
+                detail=f"Could not retrieve replySign for the new Chat ID. Please check if the Chat ID exists on {cabinet_name}.",
             )
 
     db_rule = crud.update_spam_rule(db, rule_id, current_user.id, rule_in)
