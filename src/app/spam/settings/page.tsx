@@ -26,7 +26,9 @@ export default function SpamSettingsPage() {
     hasWbChatApiToken,
     notifyAnswersInChats,
     notifyAllMessages,
+    cabinet,
     fetchMe,
+    language,
   } = useAppStore();
   const { t } = useTranslation();
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "/api";
@@ -181,7 +183,9 @@ export default function SpamSettingsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div className="space-y-1">
               <h3 className="text-xl font-bold text-slate-900 tracking-tight leading-snug">
-                {t("settings.wbApiIntegrationChat")}
+                {language === "ru"
+                  ? (cabinet === "ozon" ? "Интеграция по API чатов Ozon" : "Интеграция по API чатов Wildberries / Ozon")
+                  : (cabinet === "ozon" ? "Ozon Chat API Integration" : "Wildberries / Ozon Chat API Integration")}
               </h3>
               <p className="text-xs font-semibold text-slate-500">
                 {t("settings.connectApiForAutomation")}
@@ -190,7 +194,10 @@ export default function SpamSettingsPage() {
             {hasWbChatApiToken ? (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100/60 text-xs font-extrabold tracking-tight shrink-0 w-fit">
                 <CheckCircle2 size={14} className="text-emerald-600" />
-                <span>{t("settings.apiConnectedSuccess")}</span>
+                <span>
+                  {t("settings.apiConnectedSuccess")}{" "}
+                  {cabinet === "ozon" ? "(Ozon)" : "(Wildberries)"}
+                </span>
               </div>
             ) : (
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-100 text-xs font-extrabold tracking-tight shrink-0 w-fit">
@@ -250,6 +257,11 @@ export default function SpamSettingsPage() {
                 </div>
                 <p className="text-[11px] font-semibold text-slate-400 mt-2">
                   {t("settings.neverShareToken")}
+                </p>
+                <p className="text-[11px] font-semibold text-indigo-500/90 mt-1">
+                  {language === "ru"
+                    ? "Для Wildberries введите стандартный токен. Для Ozon введите в формате Client-Id:Api-Key (например, 123456:abcd-efgh-ijkl)."
+                    : "For Wildberries, enter a standard token. For Ozon, enter in the format Client-Id:Api-Key (e.g. 123456:abcd-efgh-ijkl)."}
                 </p>
               </div>
 

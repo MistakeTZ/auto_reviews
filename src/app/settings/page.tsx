@@ -232,7 +232,9 @@ export default function SettingsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="space-y-1">
             <h3 className="text-xl font-bold text-slate-900 tracking-tight leading-snug">
-              {t("settings.wbApiIntegration")}
+              {language === "ru"
+                ? (cabinet === "ozon" ? "Интеграция по API Ozon" : "Интеграция по API Wildberries / Ozon")
+                : (cabinet === "ozon" ? "Ozon API Integration" : "Wildberries / Ozon API Integration")}
             </h3>
             <p className="text-xs font-semibold text-slate-500">
               {t("settings.connectApiForAutomation")}
@@ -315,6 +317,11 @@ export default function SettingsPage() {
               </div>
               <p className="text-[11px] font-semibold text-slate-400 mt-2">
                 {t("settings.neverShareToken")}
+              </p>
+              <p className="text-[11px] font-semibold text-indigo-500/90 mt-1">
+                {language === "ru"
+                  ? "Для Wildberries введите стандартный JWT токен. Для Ozon введите в формате Client-Id:Api-Key (например, 123456:abcd-efgh-ijkl)."
+                  : "For Wildberries, enter a standard JWT token. For Ozon, enter in the format Client-Id:Api-Key (e.g. 123456:abcd-efgh-ijkl)."}
               </p>
             </div>
 

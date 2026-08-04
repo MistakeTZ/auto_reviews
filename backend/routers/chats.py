@@ -26,6 +26,66 @@ async def fetch_wb_chats(token: str) -> List[dict]:
     if cached and cached[0] > now:
         return cached[1]
 
+    if ":" in token and "." not in token:
+        parts = token.split(":")
+        client_id = parts[0].strip()
+        api_key = parts[1].strip()
+        url = "https://api-seller.ozon.ru/v2/chat/list"
+        headers = {
+            "Client-Id": client_id,
+            "Api-Key": api_key,
+            "Content-Type": "application/json"
+        }
+        payload = {
+            "filter": {"unread_only": False},
+            "page": 1,
+            "page_size": 100
+        }
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            try:
+                response = await client.post(url, headers=headers, json=payload)
+                if response.status_code == 200:
+                    data = response.json()
+                    chats = data.get("result", {}).get("chats") or []
+                    mapped_chats = []
+                    for c in chats:
+                        chat_id = str(c.get("chat_id") or "")
+                        last_msg = c.get("last_message") or {}
+                        
+                        created_at = last_msg.get("created_at")
+                        add_timestamp = 0
+                        if created_at:
+                            try:
+                                dt = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+                                add_timestamp = int(dt.timestamp())
+                            except Exception:
+                                pass
+                        
+                        mapped_chats.append({
+                            "chatID": chat_id,
+                            "clientName": "Customer",
+                            "lastMessage": {
+                                "text": last_msg.get("text") or "",
+                                "addTimestamp": add_timestamp,
+                                "sender": "client" if last_msg.get("sender_role") == "CUSTOMER" else "seller"
+                            },
+                            "replySign": chat_id
+                        })
+                    _wb_chats_cache[token] = (now + WB_CHATS_CACHE_TTL_SECONDS, mapped_chats)
+                    return mapped_chats
+                else:
+                    raise HTTPException(
+                        status_code=response.status_code,
+                        detail=f"Ozon API error: {response.text}",
+                    )
+            except Exception as e:
+                if isinstance(e, HTTPException):
+                    raise e
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail=f"Failed to communicate with Ozon chat API: {str(e)}",
+                )
+
     url = "https://buyer-chat-api.wildberries.ru/api/v1/seller/chats"
     headers = {"Authorization": token}
     async with httpx.AsyncClient(timeout=15.0) as client:
@@ -556,6 +616,31 @@ def update_spam_settings(
 ):
     if settings_in.wb_chat_api_token is not None:
         token = settings_in.wb_chat_api_token.strip()
+        if ":" in token and "." not in token:
+            parts = token.split(":")
+            if len(parts) != 2:
+                raise HTTPException(status_code=400, detail="Неверный формат Ozon ключа. Ожидается Client-Id:Api-Key")
+            client_id = parts[0].strip()
+            api_key = parts[1].strip()
+            if not client_id or not api_key:
+                raise HTTPException(status_code=400, detail="Client-Id или Api-Key не могут быть пустыми")
+
+            # Ping Ozon API to verify
+            url = "https://api-seller.ozon.ru/v2/chat/list"
+            headers = {
+                "Client-Id": client_id,
+                "Api-Key": api_key,
+                "Content-Type": "application/json"
+            }
+            try:
+                response = httpx.post(url, headers=headers, json={"page_size": 1})
+                if response.status_code in (401, 403):
+                    raise HTTPException(status_code=400, detail="Недействительные учетные данные Ozon (Client-Id или Api-Key не верны)")
+            except httpx.HTTPError as e:
+                raise HTTPException(status_code=400, detail=f"Ошибка проверки Ozon ключа: {str(e)}")
+
+            current_user.cabinet = "ozon"
+
         current_user.wb_chat_api_token = token
 
         # Trial starts after chat token input

@@ -1,5 +1,6 @@
 import httpx
 import logging
+import time
 
 logger = logging.getLogger("wb_chat_client")
 
@@ -19,10 +20,61 @@ class WBChatClient:
         return self._client
 
     def _headers(self, token: str) -> dict:
+        if ":" in token and "." not in token:
+            parts = token.split(":")
+            client_id = parts[0].strip()
+            api_key = parts[1].strip()
+            return {
+                "Client-Id": client_id,
+                "Api-Key": api_key,
+                "Content-Type": "application/json"
+            }
         return {"Authorization": token.strip()}
 
     async def get_chats(self, token: str) -> list:
         client = await self._get_client()
+        if ":" in token and "." not in token:
+            headers = self._headers(token)
+            payload = {
+                "filter": {"unread_only": False},
+                "page": 1,
+                "page_size": 100
+            }
+            response = await client.post(
+                "https://api-seller.ozon.ru/v2/chat/list",
+                headers=headers,
+                json=payload
+            )
+            response.raise_for_status()
+            data = response.json()
+            chats = data.get("result", {}).get("chats") or []
+            mapped_chats = []
+            for c in chats:
+                chat_id = str(c.get("chat_id") or "")
+                last_msg = c.get("last_message") or {}
+                
+                created_at = last_msg.get("created_at")
+                add_timestamp = 0
+                if created_at:
+                    try:
+                        from datetime import datetime
+                        dt = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+                        add_timestamp = int(dt.timestamp())
+                    except Exception:
+                        pass
+                
+                mapped_chats.append({
+                    "chatID": chat_id,
+                    "clientName": "Customer",
+                    "lastMessage": {
+                        "text": last_msg.get("text") or "",
+                        "addTimestamp": add_timestamp,
+                        "sender": "client" if last_msg.get("sender_role") == "CUSTOMER" else "seller"
+                    },
+                    "replySign": chat_id
+                })
+            return mapped_chats
+
         response = await client.get(
             f"{self.BASE_URL}/chats", headers=self._headers(token)
         )
@@ -30,6 +82,9 @@ class WBChatClient:
         return response.json().get("result") or []
 
     async def get_events(self, token: str, cursor: int) -> dict:
+        if ":" in token and "." not in token:
+            return {"next": cursor, "events": []}
+
         client = await self._get_client()
         response = await client.get(
             f"{self.BASE_URL}/events",
@@ -41,6 +96,24 @@ class WBChatClient:
 
     async def send_message(self, token: str, reply_sign: str, text: str) -> dict:
         client = await self._get_client()
+        if ":" in token and "." not in token:
+            headers = self._headers(token)
+            payload = {
+                "chat_id": reply_sign,
+                "text": text
+            }
+            response = await client.post(
+                "https://api-seller.ozon.ru/v1/chat/send/message",
+                headers=headers,
+                json=payload
+            )
+            response.raise_for_status()
+            data = response.json()
+            return {
+                "addTime": int(time.time()),
+                "result": data.get("result") or "success"
+            }
+
         response = await client.post(
             f"{self.BASE_URL}/message",
             headers=self._headers(token),
