@@ -36,22 +36,22 @@ class WBChatClient:
         if ":" in token and "." not in token:
             headers = self._headers(token)
             payload = {
-                "filter": {"unread_only": False},
-                "page": 1,
-                "page_size": 100
+                "limit": 100
             }
             response = await client.post(
-                "https://api-seller.ozon.ru/v2/chat/list",
+                "https://api-seller.ozon.ru/v3/chat/list",
                 headers=headers,
                 json=payload
             )
             response.raise_for_status()
             data = response.json()
-            chats = data.get("result", {}).get("chats") or []
+            chats = data.get("chats") or []
             mapped_chats = []
             for c in chats:
                 chat_id = str(c.get("chat_id") or "")
                 last_msg = c.get("last_message") or {}
+                interlocutor = c.get("interlocutor") or {}
+                client_name = interlocutor.get("name") or "Покупатель"
                 
                 created_at = last_msg.get("created_at")
                 add_timestamp = 0
@@ -65,11 +65,11 @@ class WBChatClient:
                 
                 mapped_chats.append({
                     "chatID": chat_id,
-                    "clientName": "Customer",
+                    "clientName": client_name,
                     "lastMessage": {
                         "text": last_msg.get("text") or "",
                         "addTimestamp": add_timestamp,
-                        "sender": "client" if last_msg.get("sender_role") == "CUSTOMER" else "seller"
+                        "sender": "client" if interlocutor.get("type") == "customer" else "seller"
                     },
                     "replySign": chat_id
                 })

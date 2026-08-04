@@ -30,27 +30,27 @@ async def fetch_wb_chats(token: str) -> List[dict]:
         parts = token.split(":")
         client_id = parts[0].strip()
         api_key = parts[1].strip()
-        url = "https://api-seller.ozon.ru/v2/chat/list"
+        url = "https://api-seller.ozon.ru/v3/chat/list"
         headers = {
             "Client-Id": client_id,
             "Api-Key": api_key,
             "Content-Type": "application/json"
         }
         payload = {
-            "filter": {"unread_only": False},
-            "page": 1,
-            "page_size": 100
+            "limit": 100
         }
         async with httpx.AsyncClient(timeout=15.0) as client:
             try:
                 response = await client.post(url, headers=headers, json=payload)
                 if response.status_code == 200:
                     data = response.json()
-                    chats = data.get("result", {}).get("chats") or []
+                    chats = data.get("chats") or []
                     mapped_chats = []
                     for c in chats:
                         chat_id = str(c.get("chat_id") or "")
                         last_msg = c.get("last_message") or {}
+                        interlocutor = c.get("interlocutor") or {}
+                        client_name = interlocutor.get("name") or "Покупатель"
                         
                         created_at = last_msg.get("created_at")
                         add_timestamp = 0
@@ -63,11 +63,11 @@ async def fetch_wb_chats(token: str) -> List[dict]:
                         
                         mapped_chats.append({
                             "chatID": chat_id,
-                            "clientName": "Customer",
+                            "clientName": client_name,
                             "lastMessage": {
                                 "text": last_msg.get("text") or "",
                                 "addTimestamp": add_timestamp,
-                                "sender": "client" if last_msg.get("sender_role") == "CUSTOMER" else "seller"
+                                "sender": "client" if interlocutor.get("type") == "customer" else "seller"
                             },
                             "replySign": chat_id
                         })
@@ -626,14 +626,14 @@ def update_spam_settings(
                 raise HTTPException(status_code=400, detail="Client-Id или Api-Key не могут быть пустыми")
 
             # Ping Ozon API to verify
-            url = "https://api-seller.ozon.ru/v2/chat/list"
+            url = "https://api-seller.ozon.ru/v3/chat/list"
             headers = {
                 "Client-Id": client_id,
                 "Api-Key": api_key,
                 "Content-Type": "application/json"
             }
             try:
-                response = httpx.post(url, headers=headers, json={"page_size": 1})
+                response = httpx.post(url, headers=headers, json={"limit": 1})
                 if response.status_code in (401, 403):
                     raise HTTPException(status_code=400, detail="Недействительные учетные данные Ozon (Client-Id или Api-Key не верны)")
             except httpx.HTTPError as e:
