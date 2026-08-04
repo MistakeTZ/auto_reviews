@@ -36,6 +36,9 @@ class WBChatClient:
         if ":" in token and "." not in token:
             headers = self._headers(token)
             payload = {
+                "filter": {
+                    "chat_type": "BUYER_SELLER"
+                },
                 "limit": 100
             }
             response = await client.post(

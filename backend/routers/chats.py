@@ -37,6 +37,9 @@ async def fetch_wb_chats(token: str) -> List[dict]:
             "Content-Type": "application/json"
         }
         payload = {
+            "filter": {
+                "chat_type": "BUYER_SELLER"
+            },
             "limit": 100
         }
         async with httpx.AsyncClient(timeout=15.0) as client:
@@ -645,7 +648,12 @@ def update_spam_settings(
                 "Content-Type": "application/json"
             }
             try:
-                response = httpx.post(url, headers=headers, json={"limit": 1})
+                response = httpx.post(url, headers=headers, json={
+                    "filter": {
+                        "chat_type": "BUYER_SELLER"
+                    },
+                    "limit": 1
+                })
                 if response.status_code in (401, 403):
                     raise HTTPException(status_code=400, detail="Недействительные учетные данные Ozon (Client-Id или Api-Key не верны)")
             except httpx.HTTPError as e:
