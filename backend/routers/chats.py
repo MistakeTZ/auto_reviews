@@ -27,6 +27,7 @@ async def fetch_wb_chats(token: str) -> List[dict]:
         return cached[1]
 
     if ":" in token and "." not in token:
+        import asyncio
         parts = token.split(":")
         client_id = parts[0].strip()
         api_key = parts[1].strip()
@@ -51,17 +52,61 @@ async def fetch_wb_chats(token: str) -> List[dict]:
                 if response.status_code == 200:
                     data = response.json()
                     chats = data.get("chats") or []
-                    mapped_chats = []
+                    
+                    # Filter valid buyer seller chats
+                    valid_chats = []
                     for c in chats:
                         chat_data = c.get("chat") or {}
                         chat_id = str(chat_data.get("chat_id") or "")
                         chat_type = chat_data.get("chat_type")
-                        
-                        # Filter out system and support chats in memory
                         if chat_type and chat_type != "BUYER_SELLER":
                             continue
+                        if chat_id:
+                            valid_chats.append((c, chat_id))
+
+                    async def get_last_message(cid: str) -> dict:
+                        history_url = "https://api-seller.ozon.ru/v3/chat/history"
+                        history_payload = {
+                            "chat_id": cid,
+                            "limit": 1,
+                            "direction": "Backward"
+                        }
+                        try:
+                            res = await client.post(history_url, headers=headers, json=history_payload)
+                            if res.status_code == 200:
+                                hist_data = res.json()
+                                messages = hist_data.get("messages") or []
+                                if messages:
+                                    msg = messages[0]
+                                    msg_data = msg.get("data") or []
+                                    text = msg_data[0] if msg_data else ""
+                                    user_type = msg.get("user", {}).get("type") or "customer"
+                                    created_at = msg.get("created_at")
+                                    return {
+                                        "text": text,
+                                        "sender": "client" if user_type == "customer" else "seller",
+                                        "created_at": created_at
+                                    }
+                        except Exception as e:
+                            logger.error("Failed to get Ozon chat history for chat %s: %s", cid, e)
+                        return {}
+
+                    # Limit concurrency to 45 RPS
+                    sem = asyncio.Semaphore(45)
+                    async def fetch_with_sem(cid: str):
+                        async with sem:
+                            return await get_last_message(cid)
+
+                    tasks = [fetch_with_sem(cid) for _, cid in valid_chats]
+                    last_messages = await asyncio.gather(*tasks)
+
+                    mapped_chats = []
+                    for (c, chat_id), last_msg_info in zip(valid_chats, last_messages):
+                        chat_data = c.get("chat") or {}
+                        text = last_msg_info.get("text") or ""
+                        sender = last_msg_info.get("sender") or "client"
+                        created_at = last_msg_info.get("created_at") or chat_data.get("created_at")
                         
-                        created_at = chat_data.get("created_at")
                         add_timestamp = 0
                         if created_at:
                             try:
@@ -74,9 +119,9 @@ async def fetch_wb_chats(token: str) -> List[dict]:
                             "chatID": chat_id,
                             "clientName": "Покупатель",
                             "lastMessage": {
-                                "text": "",
+                                "text": text,
                                 "addTimestamp": add_timestamp,
-                                "sender": "client"
+                                "sender": sender
                             },
                             "replySign": chat_id
                         })
