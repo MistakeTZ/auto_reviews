@@ -28,6 +28,37 @@ class ChatProcessor:
                 "Content-Type": "application/json",
             }
 
+    def _serialize_payload(self, payload) -> str:
+        if payload is None:
+            return "null"
+        if isinstance(payload, (str, int, float, bool)):
+            return str(payload)
+        try:
+            return json.dumps(payload, ensure_ascii=False, default=str)
+        except TypeError:
+            return str(payload)
+
+    def _log_ozon_request(self, method: str, url: str, payload=None) -> None:
+        if not self.is_ozon:
+            return
+        logger.info(
+            "[ozon] request method=%s url=%s payload=%s",
+            method,
+            url,
+            self._serialize_payload(payload)[:4000],
+        )
+
+    def _log_ozon_response(self, method: str, url: str, status: int, payload) -> None:
+        if not self.is_ozon:
+            return
+        logger.info(
+            "[ozon] response method=%s url=%s status=%s body=%s",
+            method,
+            url,
+            status,
+            self._serialize_payload(payload)[:4000],
+        )
+
     async def __aenter__(self):
         return self
 
@@ -36,11 +67,16 @@ class ChatProcessor:
 
     async def _parse_response(self, response: aiohttp.ClientResponse, method: str, url: str):
         try:
-            return await response.json()
+            payload = await response.json()
+            if self.is_ozon:
+                self._log_ozon_response(method, url, response.status, payload)
+            return payload
         except aiohttp.ContentTypeError:
             text = await response.text()
             if not text.strip():
                 # WB often returns empty body on success for write endpoints.
+                if self.is_ozon:
+                    self._log_ozon_response(method, url, response.status, {})
                 return {}
             logger.warning(
                 "[%s] non-json %s response status=%s url=%s body=%s",
@@ -50,6 +86,8 @@ class ChatProcessor:
                 url,
                 text[:500],
             )
+            if self.is_ozon:
+                self._log_ozon_response(method, url, response.status, {"raw": text})
             return {
                 "status": response.status,
                 "raw": text,
@@ -63,22 +101,30 @@ class ChatProcessor:
                 url,
                 exc,
             )
+            if self.is_ozon:
+                self._log_ozon_response(method, url, response.status, {"error": str(exc)})
             return {
                 "status": response.status,
                 "error": str(exc),
             }
 
     async def _get(self, url, params=None):
+        if self.is_ozon:
+            self._log_ozon_request("GET", url, params)
         async with aiohttp.ClientSession(headers=self.headers) as session:
             async with session.get(url, params=params) as response:
                 return await self._parse_response(response, "GET", url)
 
     async def _post(self, url, json_data=None):
+        if self.is_ozon:
+            self._log_ozon_request("POST", url, json_data)
         async with aiohttp.ClientSession(headers=self.headers) as session:
             async with session.post(url, json=json_data) as response:
                 return await self._parse_response(response, "POST", url)
 
     async def _patch(self, url, json_data=None):
+        if self.is_ozon:
+            self._log_ozon_request("PATCH", url, json_data)
         async with aiohttp.ClientSession(headers=self.headers) as session:
             async with session.patch(url, json=json_data) as response:
                 return await self._parse_response(response, "PATCH", url)
