@@ -37,7 +37,8 @@ class WBChatClient:
             headers = self._headers(token)
             payload = {
                 "filter": {
-                    "chat_type": "BUYER_SELLER"
+                    "chat_status": "ALL",
+                    "unread_only": False
                 },
                 "limit": 100
             }
@@ -54,12 +55,15 @@ class WBChatClient:
             chats = data.get("chats") or []
             mapped_chats = []
             for c in chats:
-                chat_id = str(c.get("chat_id") or "")
-                last_msg = c.get("last_message") or {}
-                interlocutor = c.get("interlocutor") or {}
-                client_name = interlocutor.get("name") or "Покупатель"
+                chat_data = c.get("chat") or {}
+                chat_id = str(chat_data.get("chat_id") or "")
+                chat_type = chat_data.get("chat_type")
                 
-                created_at = last_msg.get("created_at")
+                # Filter out system and support chats in memory
+                if chat_type and chat_type != "BUYER_SELLER":
+                    continue
+                
+                created_at = chat_data.get("created_at")
                 add_timestamp = 0
                 if created_at:
                     try:
@@ -71,11 +75,11 @@ class WBChatClient:
                 
                 mapped_chats.append({
                     "chatID": chat_id,
-                    "clientName": client_name,
+                    "clientName": "Покупатель",
                     "lastMessage": {
-                        "text": last_msg.get("text") or "",
+                        "text": "",
                         "addTimestamp": add_timestamp,
-                        "sender": "client" if interlocutor.get("type") == "customer" else "seller"
+                        "sender": "client"
                     },
                     "replySign": chat_id
                 })
