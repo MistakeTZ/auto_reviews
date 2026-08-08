@@ -42,9 +42,12 @@ async def fetch_wb_chats(token: str) -> List[dict]:
             },
             "limit": 100
         }
+        logger.info("[ozon] request method=POST url=%s payload=%s", url, payload)
         async with httpx.AsyncClient(timeout=15.0) as client:
             try:
                 response = await client.post(url, headers=headers, json=payload)
+                body_text = response.text
+                logger.info("[ozon] response status=%s body=%s", response.status_code, body_text[:4000])
                 if response.status_code == 200:
                     data = response.json()
                     chats = data.get("chats") or []

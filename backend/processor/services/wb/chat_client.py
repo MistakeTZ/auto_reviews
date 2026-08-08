@@ -41,11 +41,14 @@ class WBChatClient:
                 },
                 "limit": 100
             }
+            logger.info("[ozon] request method=POST url=%s payload=%s", "https://api-seller.ozon.ru/v3/chat/list", payload)
             response = await client.post(
                 "https://api-seller.ozon.ru/v3/chat/list",
                 headers=headers,
                 json=payload
             )
+            body_text = response.text
+            logger.info("[ozon] response status=%s body=%s", response.status_code, body_text[:4000])
             response.raise_for_status()
             data = response.json()
             chats = data.get("chats") or []
@@ -105,11 +108,14 @@ class WBChatClient:
                 "chat_id": reply_sign,
                 "text": text
             }
+            logger.info("[ozon] request method=POST url=%s payload=%s", "https://api-seller.ozon.ru/v1/chat/send/message", payload)
             response = await client.post(
                 "https://api-seller.ozon.ru/v1/chat/send/message",
                 headers=headers,
                 json=payload
             )
+            body_text = response.text
+            logger.info("[ozon] response status=%s body=%s", response.status_code, body_text[:4000])
             response.raise_for_status()
             data = response.json()
             return {
