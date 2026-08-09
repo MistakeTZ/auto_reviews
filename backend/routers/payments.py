@@ -97,11 +97,20 @@ async def check_payment_status(
     }
 
 
+async def verify_and_process_payment_bg(payment_id: str):
+    db = database.SessionLocal()
+    try:
+        await verify_and_process_payment(db, payment_id)
+    except Exception as e:
+        logger.error(f"Error in background payment verification for ID {payment_id}: {e}", exc_info=True)
+    finally:
+        db.close()
+
+
 @router.post("/yookassa/webhook")
 async def yookassa_webhook(
     request: Request,
     background_tasks: BackgroundTasks,
-    db: Session = Depends(database.get_db),
 ):
     """
     Webhook endpoint called by YooKassa.
@@ -128,6 +137,6 @@ async def yookassa_webhook(
             f"Received YooKassa payment.succeeded webhook for payment ID: {payment_id}"
         )
         # Process the payment in a background task so we can reply immediately with a 200 OK to YooKassa
-        background_tasks.add_task(verify_and_process_payment, db, payment_id)
+        background_tasks.add_task(verify_and_process_payment_bg, payment_id)
 
     return {"ok": True}
