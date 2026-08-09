@@ -405,7 +405,7 @@ async def create_spam_rules_bulk(
 
 
 @router.put("/rules/{rule_id}/chats/{chat_id}/toggle", response_model=schemas.SpamRule)
-def toggle_rule_chat_activity(
+async def toggle_rule_chat_activity(
     rule_id: int,
     chat_id: str,
     db: Session = Depends(database.get_db),
@@ -426,7 +426,34 @@ def toggle_rule_chat_activity(
     if not chat:
         raise HTTPException(status_code=404, detail="Chat not found in this rule.")
 
-    chat.is_active = not chat.is_active
+    new_active = not chat.is_active
+    chat.is_active = new_active
+
+    if new_active:
+        token = (current_user.wb_chat_api_token or "").strip()
+        if token:
+            try:
+                chats = await fetch_wb_chats(token)
+                found = False
+                for c in chats:
+                    if c.get("chatID") == chat_id:
+                        chat.last_sent_message_timestamp = c.get("lastMessage", {}).get(
+                            "addTimestamp", 0
+                        )
+                        found = True
+                        break
+                if not found:
+                    chat.last_sent_message_timestamp = int(time.time())
+            except Exception as e:
+                logger.error(
+                    "Failed to fetch latest message timestamp for chat %s while toggling active: %s",
+                    chat_id,
+                    e,
+                )
+                chat.last_sent_message_timestamp = int(time.time())
+        else:
+            chat.last_sent_message_timestamp = int(time.time())
+
     db.commit()
     db.refresh(rule)
     return rule
@@ -562,30 +589,39 @@ async def update_spam_rule(
             status_code=status.HTTP_404_NOT_FOUND, detail="Spam rule not found."
         )
 
-    # If changes is_active to true, fetch last message addTimestamp
+    # If changes is_active to true, fetch last message addTimestamp for rule and its active chats
     if rule_in.is_active is True and not db_rule.is_active:
         logger.info(
             "Current last_sent_message_timestamp: %s, fetching latest message timestamp for rule_id: %s",
             db_rule.last_sent_message_timestamp,
             rule_id,
         )
-        chats = await fetch_wb_chats(token)
-        found = False
+        try:
+            chats = await fetch_wb_chats(token)
+            wb_chats_map = {c.get("chatID"): c for c in chats}
+        except Exception as e:
+            logger.error("Failed to fetch chats from API during rule activation: %s", e)
+            wb_chats_map = {}
+
+        # Update legacy single-chat timestamp
         chat_id_to_find = (rule_in.chat_id or db_rule.chat_id or "").strip()
-        for chat in chats:
-            if chat_id_to_find and chat.get("chatID") == chat_id_to_find:
-                rule_in.last_sent_message_timestamp = chat.get("lastMessage", {}).get(
-                    "addTimestamp", 0
-                )
-                found = True
-                break
-        if not found:
-            logger.warning(
-                "Could not find chat with chatID: %s while updating rule_id: %s",
-                chat_id_to_find,
-                rule_id,
-            )
-            rule_in.last_sent_message_timestamp = 0
+        if chat_id_to_find in wb_chats_map:
+            rule_in.last_sent_message_timestamp = wb_chats_map[chat_id_to_find].get(
+                "lastMessage", {}
+            ).get("addTimestamp", 0)
+        else:
+            rule_in.last_sent_message_timestamp = int(time.time())
+
+        # Update all active rule chats
+        for rule_chat in db_rule.chats:
+            if rule_chat.is_active:
+                wb_chat = wb_chats_map.get(rule_chat.chat_id)
+                if wb_chat:
+                    rule_chat.last_sent_message_timestamp = wb_chat.get(
+                        "lastMessage", {}
+                    ).get("addTimestamp", 0)
+                else:
+                    rule_chat.last_sent_message_timestamp = int(time.time())
 
     # If chat_id is changing, resolve the new reply_sign
     if rule_in.chat_id is not None:
