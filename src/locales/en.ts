@@ -26,6 +26,7 @@ export const en = {
     switchService: 'Switch Module',
     reviewsAndAI: 'Reviews & AI Replies',
     chatCampaigns: 'Periodic Chat Campaigns',
+    designedByStudio: 'Designed by studio «Osnova»',
   },
   cookie: {
     text: 'Our website uses cookies to improve user experience, analytics, and service operations. By continuing to use the site, you agree to our use of cookies in accordance with our',

@@ -39,14 +39,14 @@ export default function AppFooter({
     : "font-bold text-slate-900 tracking-tight";
 
   const linksClass = isDark
-    ? "flex flex-wrap justify-center gap-6 text-xs font-semibold text-slate-400"
-    : "flex flex-wrap justify-center gap-x-6 gap-y-2 font-semibold";
+    ? "flex flex-wrap justify-center gap-6 text-xs font-semibold text-slate-400 max-w-[500px]"
+    : "flex flex-wrap justify-center gap-x-6 gap-y-2 font-semibold max-w-[500px]";
 
   const linkClass = isDark
     ? "hover:text-white transition-colors"
     : "hover:text-slate-700 transition-colors";
 
-  const rightsClass = isDark ? "text-xs text-slate-500" : "font-medium";
+  const rightsClass = isDark ? "text-xs text-slate-500 mt-4 md:mt-0" : "font-medium mt-4 md:mt-0";
 
   return (
     <footer className={`${footerBaseClass} ${className}`.trim()}>
@@ -78,6 +78,14 @@ export default function AppFooter({
           </Link>
           <Link href="/legal" className={linkClass}>
             {t("common.legalInfo")}
+          </Link>
+          <Link
+            href="https://yourosnova.ru"
+            className={linkClass}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("common.designedByStudio")}
           </Link>
         </div>
 
