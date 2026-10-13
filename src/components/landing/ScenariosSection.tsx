@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ScenarioVisuals } from "./ScenarioVisuals";
-import Reveal from "@/components/ui/Reveal";
 
 type ScenariosSectionProps = {
   t: (key: string) => string;
@@ -117,7 +116,7 @@ export default function ScenariosSection({
 
   return (
     <section
-      className="overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f6f8fb_100%)] px-4 py-16 lg:px-8 lg:py-20"
+      className="overflow-hidden bg-white px-4 py-16 lg:px-8 lg:py-20"
       style={{ contentVisibility: "auto", containIntrinsicSize: "850px" }}
     >
       <div className="relative mx-auto max-w-[1200px]">
@@ -143,23 +142,22 @@ export default function ScenariosSection({
           })}
         </div>
 
-        <Reveal className="mb-10 text-center" direction="up">
-          <h2 className="m-0 mb-4 text-[clamp(1.8rem,3.2vw,2.5rem)] font-extrabold leading-[1.2] tracking-[-0.5px] text-[#0A192F]">
+        <div className="mb-10 text-center">
+          <h2 className="m-0 mb-4 text-[clamp(1.8rem,3.2vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.5px] text-brand-950">
             {t("landing.scenariosTitle")}
           </h2>
-          <p className="m-0 text-[clamp(1rem,1.8vw,1.125rem)] font-medium text-[#4A5568]">
+          <p className="m-0 text-[clamp(1rem,1.8vw,1.125rem)] font-medium text-neutral-600">
             {t("landing.scenariosSubtitle")}
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal
+        <div
           className="relative w-full px-0 sm:px-12 lg:px-16"
-          direction="up"
         >
           {/* Navigation Arrows (hidden on mobile/tablet, swipe is used instead) */}
           <button
             onClick={prevSlide}
-            className="hidden md:flex absolute left-0 lg:left-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/90 backdrop-blur-sm text-slate-600 shadow-sm transition-all hover:bg-white hover:text-indigo-600 hover:shadow-md active:scale-95 cursor-pointer"
+            className="hidden md:flex absolute left-0 lg:left-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 shadow-sm transition-all hover:bg-white hover:text-brand-600 cursor-pointer"
             aria-label="Previous scenario"
           >
             <svg
@@ -179,7 +177,7 @@ export default function ScenariosSection({
 
           <button
             onClick={nextSlide}
-            className="hidden md:flex absolute right-0 lg:right-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/90 backdrop-blur-sm text-slate-600 shadow-sm transition-all hover:bg-white hover:text-indigo-600 hover:shadow-md active:scale-95 cursor-pointer"
+            className="hidden md:flex absolute right-0 lg:right-2 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 shadow-sm transition-all hover:bg-white hover:text-brand-600 cursor-pointer"
             aria-label="Next scenario"
           >
             <svg
@@ -213,14 +211,14 @@ export default function ScenariosSection({
                   <div className="grid items-center gap-4 sm:gap-8 lg:gap-12 lg:grid-cols-[1.2fr_1fr]">
                     {/* Header on Mobile: Visible only on mobile */}
                     <div className="flex flex-col items-center lg:hidden w-full text-center mb-1">
-                      <h3 className="text-[clamp(1.3rem,2.2vw,1.6rem)] font-extrabold tracking-[-0.5px] text-[#0A192F] mb-2 sm:mb-4">
+                      <h3 className="text-[clamp(1.3rem,2.2vw,1.6rem)] font-bold tracking-[-0.5px] text-brand-950 mb-2 sm:mb-4">
                         {tab.title}
                       </h3>
                     </div>
 
                     {/* Column 1: Visual representation */}
                     <div className="w-full flex justify-center">
-                      <div className="w-full flex items-center justify-center rounded-[24px] bg-[#f3f4f6] p-4 sm:p-8 lg:p-12 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05),0_10px_15px_-3px_rgba(0,0,0,0.02)]">
+                      <div className="w-full flex items-center justify-center rounded-2xl bg-neutral-100 p-4 sm:p-8 lg:p-12 shadow-sm">
                         <div
                           style={
                             maxScenarioHeight > 0
@@ -244,17 +242,17 @@ export default function ScenariosSection({
                     {/* Column 2: Text description and CTA button */}
                     <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full px-2 sm:px-6 lg:px-0 mt-2 lg:mt-0">
                       {/* Title on Desktop */}
-                      <h3 className="hidden lg:block mb-4 text-[clamp(1.5rem,2.5vw,2.2rem)] font-extrabold tracking-[-0.5px] text-[#0A192F]">
+                      <h3 className="hidden lg:block mb-4 text-[clamp(1.5rem,2.5vw,2.2rem)] font-bold tracking-[-0.5px] text-brand-950">
                         {tab.title}
                       </h3>
                       {/* Description on both Mobile and Desktop */}
-                      <p className="mb-4 sm:mb-6 lg:mb-8 text-[clamp(0.95rem,1.6vw,1.1rem)] font-medium leading-[1.6] text-[#4A5568]">
+                      <p className="mb-4 sm:mb-6 lg:mb-8 text-[clamp(0.95rem,1.6vw,1.1rem)] font-medium leading-[1.6] text-neutral-600">
                         {t(`landing.scenariosTab${tab.id}Desc`)}
                       </p>
                       {/* CTA Button on both Mobile and Desktop */}
                       <Link
                         href={isAuthenticated ? "/dashboard" : registerHref}
-                        className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[0.625rem] border-0 bg-gradient-to-r from-indigo-500 to-indigo-600 px-8 text-base font-bold text-white shadow-[0_10px_20px_rgba(99,102,241,0.15)] transition duration-200 hover:-translate-y-0.5 hover:from-indigo-600 hover:to-indigo-700 hover:shadow-[0_14px_26px_rgba(99,102,241,0.25)]"
+                        className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-0 bg-brand-500 px-8 text-base font-bold text-white shadow-sm transition duration-200 hover:bg-brand-600"
                       >
                         {t("landing.scenariosBtn")}
                       </Link>
@@ -271,12 +269,12 @@ export default function ScenariosSection({
               <button
                 key={tab.id}
                 onClick={() => goToSlide(tab.id)}
-                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeScenarioTab === tab.id ? "w-8 bg-indigo-600" : "w-2.5 bg-slate-300 hover:bg-slate-400"}`}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${activeScenarioTab === tab.id ? "w-8 bg-brand-600" : "w-2.5 bg-neutral-300 hover:bg-neutral-400"}`}
                 aria-label={`Go to slide ${tab.id + 1}`}
               />
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

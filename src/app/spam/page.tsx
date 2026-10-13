@@ -3,7 +3,7 @@
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, Suspense } from "react";
 import Header from "@/components/spam/Header";
 import HeroSection from "@/components/spam/HeroSection";
 import TrustBarSection from "@/components/spam/TrustBarSection";
@@ -31,18 +31,6 @@ function ReSpamLandingPageContent() {
     ? `/register?ref=${encodeURIComponent(referralCodeFromUrl)}&source=${encodeURIComponent(referralSourceFromUrl)}`
     : `/register?source=${encodeURIComponent(referralSourceFromUrl)}`;
 
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      setIsVisible(true);
-    });
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   useEffect(() => {
     localStorage.setItem("pendingReferralSource", referralSourceFromUrl);
     if (referralCodeFromUrl) {
@@ -56,9 +44,7 @@ function ReSpamLandingPageContent() {
 
   return (
     <div
-      className={`landing-page landing-shell ${
-        isVisible ? "is-visible" : ""
-      } w-full bg-white font-[var(--font-main)] text-[#0A192F]`}
+      className="landing-page w-full bg-white text-brand-950"
     >
       <Header
         t={t}

@@ -3,7 +3,7 @@
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, Suspense } from "react";
 import Header from "@/components/landing/Header";
 import HeroSection from "@/components/landing/HeroSection";
 import TrustBarSection from "@/components/landing/TrustBarSection";
@@ -37,18 +37,6 @@ function LandingPageContent() {
     ? `/register?ref=${encodeURIComponent(referralCodeFromUrl)}${referralSourceFromUrl ? `&source=${encodeURIComponent(referralSourceFromUrl)}` : ""}`
     : "/register";
 
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      setIsVisible(true);
-    });
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   useEffect(() => {
     if (!referralCodeFromUrl) {
       return;
@@ -65,9 +53,7 @@ function LandingPageContent() {
 
   return (
     <div
-      className={`landing-page landing-shell ${
-        isVisible ? "is-visible" : ""
-      } w-full bg-white font-[var(--font-main)] text-[#0A192F]`}
+      className="landing-page w-full bg-white text-brand-950"
     >
       <Header
         t={t}

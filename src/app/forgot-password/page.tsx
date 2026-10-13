@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { Input, Field } from "@/components/ui/Input";
+import { AuthLayout, FormError } from "@/components/ui/AuthLayout";
 import Link from "next/link";
+import { CheckCircle2 } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
 
 export default function ForgotPasswordPage() {
@@ -41,66 +43,39 @@ export default function ForgotPasswordPage() {
     }
   };
 
+  const backToLogin = (
+    <Link href="/login" className="font-medium text-brand-600 hover:underline">
+      {t("auth.backToLogin")}
+    </Link>
+  );
+
   return (
-    <div className="min-h-screen bg-gray-50 bg-gray-950 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl">
-            {t("auth.resetPassword")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {success ? (
-            <div className="space-y-4 text-center">
-              <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 bg-green-900/30 text-green-600 text-green-400 text-xl font-bold">
-                ✓
-              </div>
-              <p className="text-gray-600 text-gray-300 text-sm">
-                {t("auth.checkEmail")}
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/login"
-                  className="text-purple-600 hover:underline text-sm font-medium"
-                >
-                  {t("auth.backToLogin")}
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium mb-1">
-                  {t("auth.email")}
-                </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2 bg-white border border-gray-300 border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
-                  placeholder="you@example.com"
-                  required
-                  disabled={loading}
-                />
-              </div>
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "..." : t("auth.sendResetLink")}
-              </Button>
-              {error && (
-                <p className="text-red-500 text-sm text-center">{error}</p>
-              )}
-              <div className="text-center pt-2">
-                <Link
-                  href="/login"
-                  className="text-purple-600 hover:underline text-sm font-medium"
-                >
-                  {t("auth.backToLogin")}
-                </Link>
-              </div>
-            </form>
-          )}
-        </CardContent>
-      </Card>
-    </div>
+    <AuthLayout title={t("auth.resetPassword")} footer={backToLogin}>
+      {success ? (
+        <div className="flex items-start gap-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
+          <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
+          <p>{t("auth.checkEmail")}</p>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Field label={t("auth.email")} htmlFor="email">
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              required
+              disabled={loading}
+            />
+          </Field>
+          <FormError>{error}</FormError>
+          <Button type="submit" className="w-full" loading={loading}>
+            {t("auth.sendResetLink")}
+          </Button>
+        </form>
+      )}
+    </AuthLayout>
   );
 }

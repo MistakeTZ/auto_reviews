@@ -127,11 +127,11 @@ export default function Dashboard() {
 
   const getStatusDotClass = (status?: string, autoAnswerText?: string) => {
     const normalized = getNormalizedStatus(status, autoAnswerText);
-    if (normalized === "none") return "bg-gray-500 shadow-gray-200";
-    if (normalized === "auto") return "bg-emerald-500 shadow-emerald-200";
-    if (normalized === "fetched") return "bg-sky-500 shadow-sky-200";
-    if (normalized === "manually") return "bg-violet-500 shadow-violet-200";
-    return "bg-amber-500 shadow-amber-200";
+    if (normalized === "none") return "bg-neutral-500";
+    if (normalized === "auto") return "bg-emerald-500";
+    if (normalized === "fetched") return "bg-brand-500";
+    if (normalized === "manually") return "bg-accent-500";
+    return "bg-amber-500";
   };
 
   const productNamesByNmId = useMemo(() => {
@@ -171,21 +171,21 @@ export default function Dashboard() {
     <SubscriptionGuard>
       <>
         <div className="pt-24 px-4 pb-8 md:p-8">
-          <h1 className="text-3xl font-black tracking-tight text-slate-900 mb-8">
+          <h1 className="text-3xl font-bold tracking-tight text-neutral-900 mb-8">
             {t("dashboard.overview")}
           </h1>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
             <Card>
               <CardContent className="flex items-center p-6">
-                <div className="p-3 bg-blue-50 rounded-xl text-blue-600 mr-4">
+                <div className="p-3 bg-brand-50 rounded-xl text-brand-600 mr-4">
                   <MessageCircle size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500 font-semibold">
+                  <p className="text-sm text-neutral-500 font-semibold">
                     {t("dashboard.totalReviews")}
                   </p>
-                  <p className="text-2xl font-black text-slate-900">
+                  <p className="text-2xl font-bold text-neutral-900">
                     {totalReviews}
                   </p>
                 </div>
@@ -194,14 +194,14 @@ export default function Dashboard() {
 
             <Card>
               <CardContent className="flex items-center p-6">
-                <div className="p-3 bg-indigo-50 rounded-xl text-indigo-600 mr-4">
+                <div className="p-3 bg-brand-50 rounded-xl text-brand-600 mr-4">
                   <Activity size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500 font-semibold">
+                  <p className="text-sm text-neutral-500 font-semibold">
                     {t("dashboard.avgRating")}
                   </p>
-                  <p className="text-2xl font-black text-slate-900">
+                  <p className="text-2xl font-bold text-neutral-900">
                     {averageRating.toFixed(1)}
                   </p>
                 </div>
@@ -214,10 +214,10 @@ export default function Dashboard() {
                   <Clock size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500 font-semibold">
+                  <p className="text-sm text-neutral-500 font-semibold">
                     {t("dashboard.pendingReply")}
                   </p>
-                  <p className="text-2xl font-black text-slate-900">
+                  <p className="text-2xl font-bold text-neutral-900">
                     {pending}
                   </p>
                 </div>
@@ -230,10 +230,10 @@ export default function Dashboard() {
                   <CheckCircle size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500 font-semibold">
+                  <p className="text-sm text-neutral-500 font-semibold">
                     {t("dashboard.autoAnswered")}
                   </p>
-                  <p className="text-2xl font-black text-slate-900">
+                  <p className="text-2xl font-bold text-neutral-900">
                     {autoAnswered}
                   </p>
                 </div>
@@ -246,10 +246,10 @@ export default function Dashboard() {
                   <CircleHelp size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500 font-semibold">
+                  <p className="text-sm text-neutral-500 font-semibold">
                     {t("dashboard.totalQuestions")}
                   </p>
-                  <p className="text-2xl font-black text-slate-900">
+                  <p className="text-2xl font-bold text-neutral-900">
                     {totalQuestions}
                   </p>
                 </div>
@@ -262,10 +262,10 @@ export default function Dashboard() {
                   <Clock size={24} />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500 font-semibold">
+                  <p className="text-sm text-neutral-500 font-semibold">
                     {t("dashboard.unansweredQuestions")}
                   </p>
-                  <p className="text-2xl font-black text-slate-900">
+                  <p className="text-2xl font-bold text-neutral-900">
                     {unansweredQuestions}
                   </p>
                 </div>
@@ -281,7 +281,7 @@ export default function Dashboard() {
                   variant="outline"
                   onClick={handleSync}
                   disabled={isSyncing}
-                  className="flex items-center gap-1.5 h-8 px-3 py-1 rounded-lg text-xs font-bold text-indigo-600 border-indigo-100 hover:bg-indigo-50/50"
+                  className="flex items-center gap-1.5 h-8 px-3 py-1 rounded-lg text-xs font-bold text-brand-600 border-brand-100 hover:bg-brand-50/50"
                 >
                   {isSyncing ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -307,13 +307,13 @@ export default function Dashboard() {
                       return (
                         <div
                           key={review.id}
-                          className="flex items-start pb-4 border-b border-slate-100 last:border-0 last:pb-0"
+                          className="flex items-start pb-4 border-b border-neutral-100 last:border-0 last:pb-0"
                         >
                           <div
                             className={`w-2.5 h-2.5 mt-2 rounded-full mr-3 shrink-0 ${getStatusDotClass(review.status, review.autoAnswerText)} shadow-sm`}
                           />
                           <div className="flex-1 min-w-0">
-                            <p className="font-bold text-slate-800">
+                            <p className="font-bold text-neutral-800">
                               {review.userName
                                 ? `${review.userName} • ${resolvedProductName}`
                                 : resolvedProductName}
@@ -321,14 +321,14 @@ export default function Dashboard() {
 
                           {/* Multi-line comment formatting matching screenshot */}
                           {!review.text && !review.pros && !review.cons ? (
-                            <p className="text-sm text-slate-400 font-semibold mt-1">
+                            <p className="text-sm text-neutral-400 font-semibold mt-1">
                               Без комментария
                             </p>
                           ) : (
-                            <div className="text-sm text-slate-500 space-y-0.5 mt-1">
+                            <div className="text-sm text-neutral-500 space-y-0.5 mt-1">
                               {review.text && (
                                 <p>
-                                  <span className="font-bold text-slate-600">
+                                  <span className="font-bold text-neutral-600">
                                     Комментарий:
                                   </span>{" "}
                                   {review.text}
@@ -336,7 +336,7 @@ export default function Dashboard() {
                               )}
                               {review.pros && (
                                 <p>
-                                  <span className="font-bold text-slate-600">
+                                  <span className="font-bold text-neutral-600">
                                     Плюсы:
                                   </span>{" "}
                                   {review.pros}
@@ -344,7 +344,7 @@ export default function Dashboard() {
                               )}
                               {review.cons && (
                                 <p>
-                                  <span className="font-bold text-slate-600">
+                                  <span className="font-bold text-neutral-600">
                                     Минусы:
                                   </span>{" "}
                                   {review.cons}
@@ -359,16 +359,16 @@ export default function Dashboard() {
                             </span>
                             {review.photosCount !== undefined &&
                               review.photosCount > 0 && (
-                                <span className="inline-flex items-center text-xs font-bold px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200/40 rounded-lg">
+                                <span className="inline-flex items-center text-xs font-bold px-2.5 py-1 bg-brand-50 text-brand-700 border border-brand-200/40 rounded-lg">
                                   📷 {review.photosCount}
                                 </span>
                               )}
                             {review.hasVideo && (
-                              <span className="inline-flex items-center text-xs font-bold px-2.5 py-1 bg-purple-50 text-purple-700 border border-purple-200/40 rounded-lg">
+                              <span className="inline-flex items-center text-xs font-bold px-2.5 py-1 bg-accent-50 text-accent-700 border border-accent-200/40 rounded-lg">
                                 🎥 1
                               </span>
                             )}
-                            <span className="text-xs font-semibold text-slate-400 ml-1">
+                            <span className="text-xs font-semibold text-neutral-400 ml-1">
                               {formatDateTime(review.date)}
                             </span>
                             </div>
@@ -387,7 +387,7 @@ export default function Dashboard() {
                   variant="outline"
                   onClick={handleSyncQuestions}
                   disabled={isSyncingQuestions}
-                  className="flex items-center gap-1.5 h-8 px-3 py-1 rounded-lg text-xs font-bold text-indigo-600 border-indigo-100 hover:bg-indigo-50/50"
+                  className="flex items-center gap-1.5 h-8 px-3 py-1 rounded-lg text-xs font-bold text-brand-600 border-brand-100 hover:bg-brand-50/50"
                 >
                   {isSyncingQuestions ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -413,22 +413,22 @@ export default function Dashboard() {
                       return (
                         <div
                           key={question.id}
-                          className="flex items-start pb-4 border-b border-slate-100 last:border-0 last:pb-0"
+                          className="flex items-start pb-4 border-b border-neutral-100 last:border-0 last:pb-0"
                         >
                           <div
                             className={`w-2.5 h-2.5 mt-2 rounded-full mr-3 shrink-0 ${
                               question.is_answered
-                                ? "bg-emerald-500 shadow-emerald-200"
-                                : "bg-amber-500 shadow-amber-200"
+                                ? "bg-emerald-500"
+                                : "bg-amber-500"
                             } shadow-sm`}
                           />
                           <div className="flex-1 min-w-0">
-                            <p className="font-bold text-slate-800">
+                            <p className="font-bold text-neutral-800">
                               {question.user_name
                                 ? `${question.user_name} • ${resolvedProductName}`
                                 : resolvedProductName}
                             </p>
-                          <p className="text-sm text-slate-500 mt-1 line-clamp-2">
+                          <p className="text-sm text-neutral-500 mt-1 line-clamp-2">
                             {question.text || "-"}
                           </p>
                           <div className="flex items-center gap-2 mt-2.5">
@@ -443,7 +443,7 @@ export default function Dashboard() {
                                 ? t("questions.answered")
                                 : t("questions.unanswered")}
                             </span>
-                            <span className="text-xs font-semibold text-slate-400 ml-1">
+                            <span className="text-xs font-semibold text-neutral-400 ml-1">
                               {question.date
                                 ? formatDateTime(question.date)
                                 : "-"}
@@ -454,7 +454,7 @@ export default function Dashboard() {
                       );
                     })}
                   {questions.length === 0 && (
-                    <p className="text-sm font-medium text-slate-500 text-center py-6">
+                    <p className="text-sm font-medium text-neutral-500 text-center py-6">
                       {t("dashboard.noRecentQuestions")}
                     </p>
                   )}
@@ -471,22 +471,22 @@ export default function Dashboard() {
                   {rules.filter((rule) => rule.isActive !== false).map((rule) => (
                     <div
                       key={rule.id}
-                      className="p-4 bg-slate-50 rounded-xl border border-slate-100"
+                      className="p-4 bg-neutral-50 rounded-xl border border-neutral-100"
                     >
                       <div
                         className="flex justify-between items-center mb-2"
                         style={{ gap: "5%" }}
                       >
-                        <h4 className="font-bold text-indigo-700">
+                        <h4 className="font-bold text-brand-700">
                           {rule.name}
                         </h4>
                         <span className="text-xs bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-md font-bold">
                           {t("common.active")}
                         </span>
                       </div>
-                      <p className="text-sm text-slate-600 font-medium">
+                      <p className="text-sm text-neutral-600 font-medium">
                         {t("dashboard.ifRatingIs")}{" "}
-                        <span className="font-bold text-slate-800">
+                        <span className="font-bold text-neutral-800">
                           {rule.conditionRatingOperator === "less_than"
                             ? t("dashboard.lessThan")
                             : rule.conditionRatingOperator === "more_than"
@@ -505,7 +505,7 @@ export default function Dashboard() {
                     </div>
                   ))}
                   {rules.filter((rule) => rule.isActive !== false).length === 0 && (
-                    <p className="text-sm font-medium text-slate-500 text-center py-6">
+                    <p className="text-sm font-medium text-neutral-500 text-center py-6">
                       {t("dashboard.noActiveRules")}
                     </p>
                   )}

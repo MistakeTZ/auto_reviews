@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
-import Reveal from "@/components/ui/Reveal";
 import { useAppStore } from "@/store/useAppStore";
 import Image from "next/image";
 
@@ -86,32 +85,22 @@ export default function TestimonialsSection({
 
   return (
     <section
-      className="about-us-section bg-[linear-gradient(180deg,#ffffff_0%,#f6f8fb_100%)] px-4 py-16 lg:px-8 lg:py-20"
+      className="about-us-section bg-white px-4 py-16 lg:px-8 lg:py-20"
       style={{ contentVisibility: "auto", containIntrinsicSize: "760px" }}
     >
       <div className="about-us-intro mx-auto mb-12 max-w-[1200px] text-center">
-        <Reveal
-          as="span"
-          className="about-us-eyebrow mb-3 inline-block text-[0.78rem] font-bold uppercase tracking-[1.6px] text-[#1f366c]"
-          direction="up"
-        >
-          {t("landing.reviews")}
-        </Reveal>
-        <Reveal
-          as="h2"
-          className="about-us-headline m-0 text-[clamp(1.8rem,3.2vw,2.5rem)] font-extrabold leading-[1.2] tracking-[-0.5px] text-[#0A192F]"
-          direction="up"
-          delay={90}
+        <h2
+          className="about-us-headline m-0 text-[clamp(1.8rem,3.2vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.5px] text-brand-950"
         >
           {t("landing.testimonialsTitle")}
-        </Reveal>
+        </h2>
       </div>
       <div className="about-us-pillars mx-auto grid max-w-[1200px] items-start gap-[clamp(1.25rem,3vw,2rem)] grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
         {testimonials.map((testimonial, idx) => {
           const hasLink =
             testimonial.link && testimonial.link.startsWith("http");
           return (
-            <Reveal
+            <div
               key={idx}
               onClick={() => toggleTestimonial(idx)}
               onKeyDown={(event) => {
@@ -126,9 +115,7 @@ export default function TestimonialsSection({
               role="button"
               tabIndex={0}
               aria-expanded={expandedTestimonials.includes(idx)}
-              className="about-us-card group flex h-fit w-full flex-col self-start rounded-[20px] border border-[rgba(10,25,47,0.07)] bg-white p-6 sm:p-8 lg:p-10 text-left transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.01] hover:border-indigo-200 hover:shadow-[0_20px_40px_rgba(99,102,241,0.08),0_10px_20px_rgba(10,25,47,0.04)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2530D9] focus-visible:ring-offset-2 cursor-pointer"
-              direction="up"
-              delay={110 + idx * 85}
+              className="about-us-card group flex h-fit w-full flex-col self-start rounded-2xl border border-[rgba(10,25,47,0.07)] bg-white p-6 sm:p-8 lg:p-10 text-left transition-all duration-300 ease-out hover:border-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 cursor-pointer"
             >
               <div className="about-us-card-author flex items-center gap-3">
                 <Image
@@ -136,7 +123,7 @@ export default function TestimonialsSection({
                   alt={testimonial.author}
                   width={44}
                   height={44}
-                  className="about-us-card-avatar h-11 w-11 rounded-full object-cover border border-slate-100 transition-transform duration-300 group-hover:scale-105 shrink-0"
+                  className="about-us-card-avatar h-11 w-11 rounded-full object-cover border border-neutral-100 transition-transform duration-300 shrink-0"
                 />
                 <div className="about-us-card-info flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -146,16 +133,16 @@ export default function TestimonialsSection({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(event) => event.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[0.95rem] font-bold text-[#0A192F] transition hover:text-[#2530D9] hover:underline"
+                        className="inline-flex items-center gap-1 text-[0.95rem] font-bold text-brand-950 transition hover:text-brand-500 hover:underline"
                       >
                         {testimonial.author}
                         <ExternalLink
                           size={12}
-                          className="text-[#2530D9] shrink-0"
+                          className="text-brand-500 shrink-0"
                         />
                       </a>
                     ) : (
-                      <h3 className="m-0 text-[0.95rem] font-bold text-[#0A192F]">
+                      <h3 className="m-0 text-[0.95rem] font-bold text-brand-950">
                         {testimonial.author}
                       </h3>
                     )}
@@ -163,7 +150,7 @@ export default function TestimonialsSection({
                       ✓ {testimonial.badge}
                     </span>
                   </div>
-                  <p className="m-0 text-[0.8rem] text-[#4A5568] truncate">
+                  <p className="m-0 text-[0.8rem] text-neutral-600 truncate">
                     {testimonial.role}
                   </p>
                 </div>
@@ -182,7 +169,7 @@ export default function TestimonialsSection({
                   transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
                   className="overflow-hidden w-full"
                 >
-                  <p className="text-[1rem] italic leading-[1.7] text-[#4A5568] m-0">
+                  <p className="text-[1rem] italic leading-[1.7] text-neutral-600 m-0">
                     {testimonial.text}
                   </p>
                 </motion.div>
@@ -203,7 +190,7 @@ export default function TestimonialsSection({
                   event.stopPropagation();
                   toggleTestimonial(idx);
                 }}
-                className="mt-5 inline-flex items-center text-[0.85rem] font-semibold text-[#2530D9] opacity-80 transition hover:opacity-100 cursor-pointer bg-transparent border-0 p-0"
+                className="mt-5 inline-flex items-center text-[0.85rem] font-semibold text-brand-500 opacity-80 transition hover:opacity-100 cursor-pointer bg-transparent border-0 p-0"
               >
                 {expandedTestimonials.includes(idx)
                   ? t("landing.hideMore")
@@ -215,7 +202,7 @@ export default function TestimonialsSection({
                   }`}
                 />
               </button>
-            </Reveal>
+            </div>
           );
         })}
       </div>

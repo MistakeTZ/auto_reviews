@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, PT_Sans } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/layout/AppShell";
 // import IntercomProvider from "@/components/layout/IntercomProvider";
 
-const inter = Inter({
+const onest = Onest({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
-});
-
-const ptSans = PT_Sans({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "700"],
-  variable: "--font-pt-sans",
+  variable: "--font-onest",
 });
 
 export const metadata: Metadata = {
@@ -36,9 +30,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <body
-        className={`${inter.variable} ${ptSans.variable} ${inter.className} bg-slate-50 text-slate-900 flex min-h-screen antialiased overflow-x-clip`}
+        className={`${onest.variable} font-sans bg-background text-foreground flex min-h-screen antialiased overflow-x-clip`}
       >
         <Script id="yandex-metrika" strategy="afterInteractive">
           {`

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Reveal from "@/components/ui/Reveal";
 
 type HeroSectionProps = {
   t: (key: string) => string;
@@ -16,44 +15,32 @@ export default function HeroSection({
   registerHref,
 }: HeroSectionProps) {
   return (
-    <section className="hero-section overflow-hidden bg-[#F7FAFC] px-4 py-12 lg:px-8">
+    <section className="hero-section overflow-hidden bg-neutral-50 px-4 py-12 lg:px-8">
       <div className="hero-container mx-auto flex max-w-[1200px] flex-col items-center gap-8 lg:flex-row lg:gap-16">
         <div className="hero-content flex flex-1 flex-col items-center lg:items-start">
-          <Reveal
-            as="span"
-            className="eyebrow mb-4 text-[0.85rem] font-bold uppercase tracking-[2px] text-[#1f366c]"
-            delay={120}
-          >
-            {t("landing.trustedBanner")}
-          </Reveal>
-          <Reveal
-            as="h2"
-            className="text-center lg:text-left hero-headline mb-6 max-w-[22ch] text-[clamp(2rem,4.7vw,3.5rem)] font-extrabold leading-[1.1] tracking-[-1px] text-[#0A192F]"
-            delay={180}
+          <h1
+            className="text-center lg:text-left hero-headline mb-6 max-w-[22ch] text-[clamp(2rem,4.7vw,3.4rem)] font-bold leading-[1.1] tracking-[-1px] text-brand-950"
           >
             {t("landing.titlePrefix")}
-            <span className="relative inline-block bg-gradient-to-r from-indigo-600 to-purple-600 bg-[length:220%_220%] bg-clip-text text-transparent">
+            <span className="relative inline-block" style={{ color: "#f62cc4" }}>
               {t("landing.titleHighlight")}
             </span>
             {t("landing.titleSuffix")}
-          </Reveal>
+          </h1>
 
-          <Reveal
-            as="p"
-            className="text-center lg:text-left hero-subheadline mb-10 max-w-[90%] text-[clamp(1rem,1.8vw,1.125rem)] leading-[1.6] text-[#4A5568] lg:max-w-none"
-            delay={260}
+          <p
+            className="text-center lg:text-left hero-subheadline mb-10 max-w-[90%] text-[clamp(1rem,1.8vw,1.125rem)] leading-[1.6] text-neutral-600 lg:max-w-none"
           >
             {t("landing.subtitle")}
-          </Reveal>
+          </p>
 
-          <Reveal
+          <div
             className="hero-buttons flex w-full flex-col gap-5 items-center lg:items-start xl:flex-row"
-            delay={340}
           >
             <div className="flex flex-col gap-4 sm:flex-row w-full sm:w-auto">
               <Link
                 href={isAuthenticated ? "/dashboard" : registerHref}
-                className="btn-primary inline-flex min-h-[3.25rem] items-center justify-center rounded-[0.625rem] border-2 border-[#0A192F] bg-[#0A192F] px-7 text-[0.98rem] font-bold tracking-[0.01em] text-white shadow-[0_10px_20px_rgba(10,25,47,0.12)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1f366c] hover:bg-[#1f366c] hover:shadow-[0_14px_26px_rgba(10,25,47,0.18)] active:translate-y-0 active:shadow-none shrink-0"
+                className="btn-primary inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-brand-950 bg-brand-950 px-7 text-[0.98rem] font-bold tracking-[0.01em] text-white shadow-sm transition duration-200 hover:border-brand-600 hover:bg-brand-600 active:translate-y-0 active:shadow-none shrink-0"
               >
                 {isAuthenticated
                   ? t("common.dashboard")
@@ -63,42 +50,38 @@ export default function HeroSection({
               <Link
                 href="#demo"
                 rel="noopener noreferrer"
-                className="btn-secondary inline-flex min-h-[3.25rem] items-center justify-center rounded-[0.625rem] border-2 border-[#0A192F] bg-transparent px-7 text-[0.98rem] font-bold tracking-[0.01em] text-[#0A192F] transition duration-200 hover:-translate-y-0.5 hover:bg-[rgba(10,25,47,0.06)] hover:shadow-[0_8px_16px_rgba(10,25,47,0.1)] active:translate-y-0 active:shadow-none shrink-0"
+                className="btn-secondary inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-brand-950 bg-transparent px-7 text-[0.98rem] font-bold tracking-[0.01em] text-brand-950 transition duration-200 hover:bg-[rgba(10,25,47,0.06)] active:translate-y-0 active:shadow-none shrink-0"
               >
                 {t("landing.viewDemo")}
               </Link>
             </div>
             {/* Safe Sandbox Highlight Badge */}
-            <div className="flex items-center gap-3 bg-white border border-[rgba(10,25,47,0.08)] rounded-[0.625rem] p-3 max-w-[340px] shadow-sm select-none hidden">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(37,48,217,0.08)] text-[#2530D9] shrink-0 font-extrabold text-xs shadow-sm animate-pulse">
+            <div className="flex items-center gap-3 bg-white border border-[rgba(10,25,47,0.08)] rounded-xl p-3 max-w-[340px] shadow-sm select-none hidden">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[rgba(37,48,217,0.08)] text-brand-500 shrink-0 font-bold text-xs shadow-sm">
                 🛡️
               </div>
               <div className="text-left">
-                <span className="block text-xs font-bold text-[#0A192F] uppercase tracking-wider leading-none mb-1">
+                <span className="block text-xs font-bold text-brand-950 leading-none mb-1">
                   {t("landing.sandboxTitle")}
                 </span>
-                <span className="text-[11px] font-semibold text-[#4A5568] leading-tight block">
+                <span className="text-xs font-semibold text-neutral-600 leading-tight block">
                   {t("landing.sandboxDesc")}
                 </span>
               </div>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal
-            as="p"
-            className="mt-6 text-center text-sm font-medium text-[#4A5568] lg:text-left"
-            delay={420}
+          <p
+            className="mt-6 text-center text-sm font-medium text-neutral-600 lg:text-left"
           >
             {t("landing.heroBottomLine")}
-          </Reveal>
+          </p>
         </div>
 
-        <Reveal
+        <div
           className="hero-visual flex flex-1 justify-center lg:justify-end"
-          direction="right"
-          delay={220}
         >
-          <div className="image-container w-full max-w-[550px] overflow-hidden rounded-[24px] shadow-[0_20px_40px_rgba(10,25,47,0.08)]">
+          <div className="image-container w-full max-w-[550px] overflow-hidden rounded-2xl shadow-sm">
             <picture>
               <source media="(max-width: 769px)" srcSet="/dashboard_sm.webp" />
               <source media="(min-width: 770px)" srcSet="/dashboard_md.webp" />
@@ -111,7 +94,7 @@ export default function HeroSection({
               />
             </picture>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

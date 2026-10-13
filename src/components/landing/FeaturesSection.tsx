@@ -1,5 +1,4 @@
 import React from "react";
-import Reveal from "../ui/Reveal";
 
 type FeaturesSectionProps = {
   t: (key: string) => string;
@@ -9,32 +8,22 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
   return (
     <section
       id="features"
-      className="bg-[linear-gradient(180deg,#ffffff_0%,#f6f8fb_100%)] px-4 py-16 lg:px-8 lg:py-20"
+      className="bg-white px-4 py-16 lg:px-8 lg:py-20"
     >
       <div className="about-us-intro mx-auto mb-12 max-w-[1200px] text-center">
-        <Reveal
-          as="span"
-          className="about-us-eyebrow mb-3 inline-block text-[0.78rem] font-bold uppercase tracking-[1.6px] text-[#1f366c]"
-          direction="up"
-        >
-          {t("features.tag")}
-        </Reveal>
-        <Reveal
-          as="h2"
-          className="about-us-headline m-0 text-[clamp(1.8rem,3.2vw,2.5rem)] font-extrabold leading-[1.2] tracking-[-0.5px] text-[#0A192F]"
-          direction="up"
-          delay={90}
+        <h2
+          className="about-us-headline m-0 text-[clamp(1.8rem,3.2vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.5px] text-brand-950"
         >
           {t("features.title")}
-        </Reveal>
+        </h2>
       </div>
 
       {/* Bento Grid Сетка */}
       <div className="max-w-[1200px] mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-max lg:auto-rows-[240px]">
         {/* КАРТОЧКА 1: ИИ-Ассистент (Большая: 2 колонки, 2 строки на десктопе) */}
-        <div className="group md:col-span-2 lg:row-span-2 bg-white border border-slate-100 rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden relative flex flex-col justify-between">
+        <div className="group md:col-span-2 lg:row-span-2 bg-white border border-neutral-100 rounded-3xl p-6 lg:p-8 shadow-sm transition-all duration-300 overflow-hidden relative flex flex-col justify-between">
           <div className="max-w-md z-10">
-            <span className="p-2 bg-indigo-50 text-indigo-600 rounded-xl inline-flex mb-4">
+            <span className="p-2 bg-brand-50 text-brand-600 rounded-xl inline-flex mb-4">
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -49,26 +38,26 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
                 />
               </svg>
             </span>
-            <h3 className="text-xl font-bold text-slate-900">
+            <h3 className="text-xl font-bold text-neutral-900">
               {t("features.aiTitle")}
             </h3>
-            <p className="text-slate-500 mt-2 text-sm leading-relaxed">
+            <p className="text-neutral-500 mt-2 text-sm leading-relaxed">
               {t("features.aiDesc")}
             </p>
           </div>
 
           {/* Визуал: Эмуляция чата ИИ */}
-          <div className="hidden lg:flex mt-4 w-full lg:mt-0 lg:ml-auto lg:w-[45%] bg-slate-50/50 border border-slate-100 rounded-2xl p-4 flex-col gap-3 text-xs">
-            <div className="bg-white border border-slate-100 rounded-xl p-3 max-w-[85%] shadow-sm self-start">
+          <div className="hidden lg:flex mt-4 w-full lg:mt-0 lg:ml-auto lg:w-[45%] bg-neutral-50/50 border border-neutral-100 rounded-2xl p-4 flex-col gap-3 text-xs">
+            <div className="bg-white border border-neutral-100 rounded-xl p-3 max-w-[85%] shadow-sm self-start">
               <div className="font-semibold text-amber-500 mb-0.5">
                 {t("features.mockBuyer")}
               </div>
-              <p className="text-slate-600">{t("features.mockReviewText")}</p>
+              <p className="text-neutral-600">{t("features.mockReviewText")}</p>
             </div>
-            <div className="bg-indigo-600 rounded-xl p-3 max-w-[85%] shadow-sm self-end text-white relative transition-transform duration-300 group-hover:-translate-y-1">
-              <div className="font-semibold text-indigo-200 mb-0.5 flex justify-between items-center gap-4">
+            <div className="bg-brand-600 rounded-xl p-3 max-w-[85%] shadow-sm self-end text-white relative transition-transform duration-300">
+              <div className="font-semibold text-brand-200 mb-0.5 flex justify-between items-center gap-4">
                 <span>{t("features.mockAssistant")}</span>
-                <span className="bg-indigo-500/50 text-[10px] px-1.5 py-0.5 rounded text-white font-medium">
+                <span className="bg-brand-500/50 text-xs px-1.5 py-0.5 rounded text-white font-medium">
                   {t("features.mockAiBadge")}
                 </span>
               </div>
@@ -78,7 +67,7 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
         </div>
 
         {/* КАРТОЧКА 2: Синхронизация WB (Высокая: 1 колонка, 2 строки на десктопе) */}
-        <div className="group lg:col-span-1 md:col-span-2 lg:row-span-2 bg-white border border-slate-100 rounded-3xl p-6 lg:p-8 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden relative flex flex-col justify-between">
+        <div className="group lg:col-span-1 md:col-span-2 lg:row-span-2 bg-white border border-neutral-100 rounded-3xl p-6 lg:p-8 shadow-sm transition-all duration-300 overflow-hidden relative flex flex-col justify-between">
           <div className="z-10">
             <span className="p-2 bg-emerald-50 text-emerald-600 rounded-xl inline-flex mb-4">
               <svg
@@ -95,41 +84,41 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
                 />
               </svg>
             </span>
-            <h3 className="text-xl font-bold text-slate-900">
+            <h3 className="text-xl font-bold text-neutral-900">
               {t("features.syncTitle")}
             </h3>
-            <p className="text-slate-500 mt-2 text-sm leading-relaxed">
+            <p className="text-neutral-500 mt-2 text-sm leading-relaxed">
               {t("features.syncDesc")}
             </p>
           </div>
 
           {/* Визуал: Каскад карточек WB */}
           <div className="hidden lg:flex relative w-full h-[120px] mt-4 justify-center">
-            <div className="absolute bottom-[-20px] w-[160px] h-[130px] bg-slate-50 border border-slate-100 rounded-xl p-2 shadow-sm transform -rotate-6 -translate-x-12 group-hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-full h-[60px] bg-slate-200 rounded-lg mb-1 animate-pulse" />
-              <div className="h-2 w-3/4 bg-slate-300 rounded mb-1" />
-              <div className="h-2 w-1/2 bg-slate-200 rounded" />
+            <div className="absolute bottom-[-20px] w-[160px] h-[130px] bg-neutral-50 border border-neutral-100 rounded-xl p-2 shadow-sm transform -rotate-6 -translate-x-12 transition-transform duration-300">
+              <div className="w-full h-[60px] bg-neutral-200 rounded-lg mb-1 animate-pulse" />
+              <div className="h-2 w-3/4 bg-neutral-300 rounded mb-1" />
+              <div className="h-2 w-1/2 bg-neutral-200 rounded" />
             </div>
-            <div className="absolute bottom-[-10px] w-[160px] h-[130px] bg-white border border-slate-200 rounded-xl p-2 shadow-md z-10 group-hover:-translate-y-4 transition-transform duration-300">
-              <div className="w-full h-[60px] bg-indigo-50 rounded-lg mb-2 flex items-center justify-center text-indigo-600 font-bold text-xs">
+            <div className="absolute bottom-[-10px] w-[160px] h-[130px] bg-white border border-neutral-200 rounded-xl p-2 shadow-md z-10 transition-transform duration-300">
+              <div className="w-full h-[60px] bg-brand-50 rounded-lg mb-2 flex items-center justify-center text-brand-600 font-bold text-xs">
                 Wildberries
               </div>
-              <div className="h-2.5 w-5/6 bg-slate-800 rounded mb-1.5" />
-              <div className="h-2 w-1/2 bg-slate-200 rounded" />
+              <div className="h-2.5 w-5/6 bg-neutral-800 rounded mb-1.5" />
+              <div className="h-2 w-1/2 bg-neutral-200 rounded" />
             </div>
-            <div className="absolute bottom-[-20px] w-[160px] h-[130px] bg-slate-50 border border-slate-100 rounded-xl p-2 shadow-sm transform rotate-6 translate-x-12 group-hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-full h-[60px] bg-slate-200 rounded-lg mb-1 animate-pulse" />
-              <div className="h-2 w-3/4 bg-slate-300 rounded mb-1" />
-              <div className="h-2 w-1/2 bg-slate-200 rounded" />
+            <div className="absolute bottom-[-20px] w-[160px] h-[130px] bg-neutral-50 border border-neutral-100 rounded-xl p-2 shadow-sm transform rotate-6 translate-x-12 transition-transform duration-300">
+              <div className="w-full h-[60px] bg-neutral-200 rounded-lg mb-1 animate-pulse" />
+              <div className="h-2 w-3/4 bg-neutral-300 rounded mb-1" />
+              <div className="h-2 w-1/2 bg-neutral-200 rounded" />
             </div>
           </div>
         </div>
 
         {/* КАРТОЧКА 3: Конструктор правил (1 колонка, 1 строка) */}
-        <div className="group bg-white border border-slate-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between relative">
+        <div className="group bg-white border border-neutral-100 rounded-3xl p-6 shadow-sm transition-all duration-300 overflow-hidden flex flex-col justify-between relative">
           <div>
-            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <span className="text-indigo-600">
+            <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
+              <span className="text-brand-600">
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -146,32 +135,32 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
               </span>
               {t("features.rulesTitle")}
             </h3>
-            <p className="text-slate-500 mt-1 text-xs">
+            <p className="text-neutral-500 mt-1 text-xs">
               {t("features.rulesDesc")}
             </p>
           </div>
 
           {/* Визуал: Компактные теги логики */}
-          <div className="hidden lg:flex items-center gap-1.5 text-[10px] font-medium mt-2 overflow-hidden whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-1.5 text-xs font-medium mt-2 overflow-hidden whitespace-nowrap">
             <span className="px-2 py-1 bg-rose-50 text-rose-600 border border-rose-100 rounded-md">
               {t("features.mockRuleIf")}
             </span>
-            <span className="text-slate-400">→</span>
-            <span className="px-2 py-1 bg-blue-50 text-blue-600 border border-blue-100 rounded-md">
+            <span className="text-neutral-400">→</span>
+            <span className="px-2 py-1 bg-brand-50 text-brand-600 border border-brand-100 rounded-md">
               {t("features.mockRuleAnd")}
             </span>
-            <span className="text-slate-400">→</span>
-            <span className="px-2 py-1 bg-indigo-600 text-white rounded-md transition-transform group-hover:scale-105">
+            <span className="text-neutral-400">→</span>
+            <span className="px-2 py-1 bg-brand-600 text-white rounded-md transition-transform">
               {t("features.mockRuleThen")}
             </span>
           </div>
         </div>
 
         {/* КАРТОЧКА 4: Мгновенные уведомления (1 колонка, 1 строка) */}
-        <div className="flex group bg-white border border-slate-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex-col justify-between relative">
+        <div className="flex group bg-white border border-neutral-100 rounded-3xl p-6 shadow-sm transition-all duration-300 overflow-hidden flex-col justify-between relative">
           <div>
-            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <span className="text-indigo-500">
+            <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
+              <span className="text-brand-500">
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -188,21 +177,21 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
               </span>
               {t("features.notifyTitle")}
             </h3>
-            <p className="text-slate-500 mt-1 text-xs">
+            <p className="text-neutral-500 mt-1 text-xs">
               {t("features.notifyDesc")}
             </p>
           </div>
 
           {/* Визуал: Всплывающий Пуш Telegram */}
-          <div className="hidden lg:flex bg-slate-900 text-white text-[11px] rounded-xl p-2.5 shadow-md items-center gap-2.5 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-            <div className="w-5 h-5 bg-sky-500 rounded-full flex items-center justify-center text-[10px] shrink-0 font-bold text-white">
+          <div className="hidden lg:flex bg-neutral-900 text-white text-xs rounded-xl p-2.5 shadow-md items-center gap-2.5 transition-all duration-300 translate-y-2">
+            <div className="w-5 h-5 bg-brand-500 rounded-full flex items-center justify-center text-xs shrink-0 font-bold text-white">
               TG
             </div>
             <div className="truncate">
-              <span className="font-semibold text-sky-400 block text-[9px] leading-tight">
+              <span className="font-semibold text-brand-400 block text-xs leading-tight">
                 {t("features.mockTgBot")}
               </span>
-              <span className="text-slate-200">
+              <span className="text-neutral-200">
                 {t("features.mockTgAlert")}
               </span>
             </div>
@@ -210,9 +199,9 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
         </div>
 
         {/* КАРТОЧКА 5: Анализ тональности и инсайты (1 колонка на десктопе, 2 на планшете) */}
-        <div className="flex group md:col-span-2 lg:col-span-1 bg-white border border-slate-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex-col justify-between relative">
+        <div className="flex group md:col-span-2 lg:col-span-1 bg-white border border-neutral-100 rounded-3xl p-6 shadow-sm transition-all duration-300 overflow-hidden flex-col justify-between relative">
           <div>
-            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <h3 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
               <span className="text-amber-500">
                 <svg
                   className="w-5 h-5"
@@ -230,20 +219,20 @@ export default function FeaturesSection({ t }: FeaturesSectionProps) {
               </span>
               {t("features.analyticsTitle")}
             </h3>
-            <p className="text-slate-500 mt-1 text-xs">
+            <p className="text-neutral-500 mt-1 text-xs">
               {t("features.analyticsDesc")}
             </p>
           </div>
 
           {/* Визуал: Бейджи плюсов и минусов */}
           <div className="hidden lg:flex gap-2 mt-3 text-xs">
-            <div className="flex-1 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-lg p-2 text-center transition-transform duration-300 group-hover:-translate-y-0.5">
+            <div className="flex-1 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-lg p-2 text-center transition-transform duration-300">
               <span className="font-bold block text-xs">
                 {t("features.mockPros").split(" ").slice(1).join(" ")}
               </span>
               {t("features.mockProsText")}
             </div>
-            <div className="flex-1 bg-rose-50 border border-rose-100 text-rose-700 rounded-lg p-2 text-center transition-transform duration-300 group-hover:-translate-y-0.5">
+            <div className="flex-1 bg-rose-50 border border-rose-100 text-rose-700 rounded-lg p-2 text-center transition-transform duration-300">
               <span className="font-bold block text-xs">
                 {t("features.mockCons").split(" ").slice(1).join(" ")}
               </span>

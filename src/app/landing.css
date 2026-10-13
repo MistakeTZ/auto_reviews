@@ -1,86 +1,18 @@
 :root {
-  --color-navy: #0A192F;
-  --navy-light: #2530D9;
-  --navy-half-light: #1f366c;
-  --color-red: #D93025;
-  --color-red-dark: #B9291F;
-  --color-dark-gray: #4A5568;
-  --color-light-gray: #F7FAFC;
-  --color-white: #FFFFFF;
-  --font-main-latin: var(--font-inter), 'Inter', sans-serif;
-  --font-main-cyrillic: var(--font-pt-sans), 'PT Sans', sans-serif;
-  --font-main: var(--font-main-latin);
-
-  --btn-height: 3.25rem;
-  --btn-padding-x: 1.75rem;
-  --btn-radius: 0.625rem;
-  --btn-font-size: 0.98rem;
-  --btn-font-weight: 700;
-  --btn-letter-spacing: 0.01em;
-  --btn-shadow: 0 10px 20px rgba(10, 25, 47, 0.12);
-  --btn-shadow-hover: 0 14px 26px rgba(10, 25, 47, 0.18);
-  --btn-focus-ring: 0 0 0 3px rgba(217, 48, 37, 0.28);
-  --transition-base: 180ms ease;
-
   --container-max: 1200px;
   --space-inline: 2rem;
-  --space-section: 2.5rem;
-  --headline-max-width: 22ch;
-}
-
-html[lang='ru'] {
-  --font-main: var(--font-main-cyrillic);
 }
 
 .landing-page {
   font-family: var(--font-main);
-  background-color: var(--color-white);
-  color: var(--color-navy);
+  background-color: #fff;
+  color: var(--color-brand-950);
   width: 100%;
 }
 
 .landing-page main {
   position: relative;
   overflow: hidden;
-}
-
-/* ── Route reveal ── */
-.landing-shell {
-  opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition: opacity 520ms ease, transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
-  overflow-x: clip;
-}
-
-.landing-shell.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-[data-reveal] {
-  --reveal-delay: 0ms;
-  opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.985);
-  transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
-    transform 820ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
-}
-
-[data-reveal='left'] {
-  transform: translate3d(-48px, 18px, 0) scale(0.985);
-}
-
-[data-reveal='right'] {
-  transform: translate3d(48px, 18px, 0) scale(0.985);
-}
-
-[data-reveal='zoom'] {
-  transform: scale(0.92);
-}
-
-[data-reveal].is-revealed {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .testimonial-text {
@@ -96,79 +28,10 @@ html[lang='ru'] {
   -webkit-line-clamp: unset;
 }
 
-.site-footer {
-  animation: chrome-enter 880ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-section .image-container img,
-.about-us-hero img,
-.about-company-visual img,
-.contact-hero-image img,
-.contact-cta-image {
-  animation: media-drift 16s ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
-.hero-headline span {
-  background-size: 220% 220%;
-  animation: gradient-shift 9s ease infinite;
-}
-
-.btn-primary svg {
-  transition: transform 220ms ease;
-}
-
-.btn-primary:hover svg,
-.btn-primary:focus-visible svg {
-  transform: translate3d(4px, 0, 0);
-}
-
-@keyframes chrome-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -16px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes media-drift {
-  from {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.08) translate3d(-10px, -12px, 0);
-  }
-}
-
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
-}
-
 /* ── Footer ── */
 .site-footer {
   padding: 2rem var(--space-inline);
-  background: linear-gradient(180deg, #081222 0%, #0a192f 100%);
+  background: #0a192f;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -193,23 +56,16 @@ html[lang='ru'] {
   :root {
     --container-max: 1320px;
     --space-inline: 3rem;
-    --space-section: 3rem;
   }
 }
 
 @media (max-width: 1024px) {
   :root {
     --space-inline: 1.5rem;
-    --space-section: 1.5rem;
   }
 }
 
 @media (max-width: 768px) {
-  [data-reveal] {
-    transition:
-      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay),
-      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
-  }
   .site-footer-container {
     flex-direction: column;
     gap: 1rem;
@@ -220,9 +76,6 @@ html[lang='ru'] {
 @media (max-width: 640px) {
   :root {
     --space-inline: 1rem;
-    --space-section: 1.25rem;
-    --btn-height: 3rem;
-    --btn-padding-x: 1.25rem;
   }
 }
 
@@ -234,11 +87,6 @@ html[lang='ru'] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
   }
 }
 

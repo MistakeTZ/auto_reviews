@@ -1,23 +1,78 @@
-import React from 'react';
-import { twMerge } from 'tailwind-merge';
+import React from "react";
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/cn";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'danger' | 'outline';
+type Variant = "primary" | "accent" | "secondary" | "outline" | "ghost" | "danger";
+type Size = "sm" | "md" | "lg";
+
+const base =
+  "inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap rounded-lg transition-colors duration-150 " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 " +
+  "disabled:opacity-50 disabled:pointer-events-none";
+
+const variants: Record<Variant, string> = {
+  primary: "bg-brand-600 text-white hover:bg-brand-700",
+  accent: "bg-accent-600 text-white hover:bg-accent-700",
+  secondary: "bg-neutral-100 text-neutral-800 hover:bg-neutral-200",
+  outline: "border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50",
+  ghost: "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
+  danger: "bg-red-600 text-white hover:bg-red-700",
+};
+
+const sizes: Record<Size, string> = {
+  sm: "h-8 px-3 text-sm",
+  md: "h-10 px-4 text-sm",
+  lg: "h-12 px-6 text-base",
+};
+
+const iconSizes: Record<Size, string> = {
+  sm: "h-8 w-8",
+  md: "h-10 w-10",
+  lg: "h-12 w-12",
+};
+
+/** Class string for links or other elements that should look like a button. */
+export function buttonClasses({
+  variant = "primary",
+  size = "md",
+  icon = false,
+  className,
+}: { variant?: Variant; size?: Size; icon?: boolean; className?: string } = {}) {
+  return cn(base, variants[variant], icon ? iconSizes[size] : sizes[size], className);
 }
 
-export function Button({ children, variant = 'primary', className = '', ...props }: ButtonProps) {
-  const baseStyle = "px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center active:scale-95";
-  
-  const variants = {
-    primary: "bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/20 focus:ring-indigo-500",
-    secondary: "bg-slate-100 text-slate-800 hover:bg-slate-200 focus:ring-slate-500",
-    danger: "bg-rose-500 text-white hover:bg-rose-600 hover:shadow-lg hover:shadow-rose-500/20 focus:ring-rose-500",
-    outline: "border border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus:ring-indigo-500",
-  };
+type CommonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: Variant;
+  size?: Size;
+  loading?: boolean;
+};
 
+// Icon-only buttons must carry an accessible name.
+type ButtonProps =
+  | (CommonProps & { icon?: false })
+  | (CommonProps & { icon: true; "aria-label": string });
+
+export function Button({
+  children,
+  variant = "primary",
+  size = "md",
+  icon = false,
+  loading = false,
+  disabled,
+  className,
+  type = "button",
+  ...props
+}: ButtonProps) {
   return (
-    <button className={twMerge(baseStyle, variants[variant], className)} {...props}>
-      {children}
+    <button
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={buttonClasses({ variant, size, icon, className })}
+      {...props}
+    >
+      {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+      {!(loading && icon) && children}
     </button>
   );
 }

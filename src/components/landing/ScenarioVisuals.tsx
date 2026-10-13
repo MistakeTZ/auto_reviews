@@ -11,61 +11,61 @@ export function ScenarioBrands({ t }: ScenarioProps) {
     <BrowserMockup headerTitle={t("landing.scenariosVisualTab0Header")}>
       <div className="space-y-3 sm:space-y-4 p-4 sm:p-6">
         <div>
-          <label className="text-[0.8rem] font-bold text-[#0A192F]">
+          <label className="text-[0.8rem] font-bold text-brand-950">
             {t("landing.scenariosVisualTab0BrandsLabel")}
           </label>
           <div className="mt-1 sm:mt-1.5 flex flex-wrap gap-1.5 sm:gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#edf2f7] bg-[#f7fafc] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4a5568]">
+            <span className="inline-flex items-center gap-1 rounded-md border border-neutral-100 bg-neutral-50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-neutral-600">
               Xiaomi{" "}
-              <button className="leading-none text-[#cbd5e0] cursor-pointer">
+              <button className="leading-none text-neutral-300 cursor-pointer">
                 ×
               </button>
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#edf2f7] bg-[#f7fafc] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4a5568]">
+            <span className="inline-flex items-center gap-1 rounded-md border border-neutral-100 bg-neutral-50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-neutral-600">
               Apple{" "}
-              <button className="leading-none text-[#cbd5e0] cursor-pointer">
+              <button className="leading-none text-neutral-300 cursor-pointer">
                 ×
               </button>
             </span>
-            <span className="inline-flex cursor-pointer items-center rounded-md border border-dashed border-[#e2e8f0] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4f46e5] transition-colors hover:bg-[#fafafa]">
+            <span className="inline-flex cursor-pointer items-center rounded-md border border-dashed border-neutral-200 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-brand-600 transition-colors hover:bg-neutral-50">
               + {t("landing.scenariosVisualTab0AddBrand")}
             </span>
           </div>
         </div>
         <div>
-          <label className="text-[0.8rem] font-bold text-[#0A192F]">
+          <label className="text-[0.8rem] font-bold text-brand-950">
             {t("landing.scenariosVisualTab0CategoriesLabel")}
           </label>
           <div className="mt-1 sm:mt-1.5 flex flex-wrap gap-1.5 sm:gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#edf2f7] bg-[#f7fafc] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4a5568]">
+            <span className="inline-flex items-center gap-1 rounded-md border border-neutral-100 bg-neutral-50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-neutral-600">
               {t("landing.scenariosVisualTab0CategoryExample")}{" "}
-              <button className="leading-none text-[#cbd5e0] cursor-pointer">
+              <button className="leading-none text-neutral-300 cursor-pointer">
                 ×
               </button>
             </span>
-            <span className="inline-flex cursor-pointer items-center rounded-md border border-dashed border-[#e2e8f0] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4f46e5] transition-colors hover:bg-[#fafafa]">
+            <span className="inline-flex cursor-pointer items-center rounded-md border border-dashed border-neutral-200 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-brand-600 transition-colors hover:bg-neutral-50">
               + {t("landing.scenariosVisualTab0AddCategory")}
             </span>
           </div>
         </div>
         <div>
-          <label className="text-[0.8rem] font-bold text-[#0A192F]">
+          <label className="text-[0.8rem] font-bold text-brand-950">
             {t("landing.scenariosVisualTab0SkuLabel")}
           </label>
           <div className="mt-1 sm:mt-1.5 flex flex-wrap gap-1.5 sm:gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#edf2f7] bg-[#f7fafc] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4a5568]">
+            <span className="inline-flex items-center gap-1 rounded-md border border-neutral-100 bg-neutral-50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-neutral-600">
               19284812{" "}
-              <button className="leading-none text-[#cbd5e0] cursor-pointer">
+              <button className="leading-none text-neutral-300 cursor-pointer">
                 ×
               </button>
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md border border-[#edf2f7] bg-[#f7fafc] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4a5568]">
+            <span className="inline-flex items-center gap-1 rounded-md border border-neutral-100 bg-neutral-50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-neutral-600">
               38472910{" "}
-              <button className="leading-none text-[#cbd5e0] cursor-pointer">
+              <button className="leading-none text-neutral-300 cursor-pointer">
                 ×
               </button>
             </span>
-            <span className="inline-flex cursor-pointer items-center rounded-md border border-dashed border-[#e2e8f0] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-[#4f46e5] transition-colors hover:bg-[#fafafa]">
+            <span className="inline-flex cursor-pointer items-center rounded-md border border-dashed border-neutral-200 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.75rem] font-semibold text-brand-600 transition-colors hover:bg-neutral-50">
               + {t("landing.scenariosVisualTab0AddSku")}
             </span>
           </div>
@@ -81,20 +81,20 @@ export function ScenarioRatings({ t, language }: ScenarioProps) {
     <BrowserMockup headerTitle={t("landing.scenariosVisualTab1Header")}>
       <div className="space-y-3 sm:space-y-4 p-4 sm:p-6">
         <div>
-          <label className="flex items-center gap-1 text-[0.8rem] font-bold text-[#0A192F]">
+          <label className="flex items-center gap-1 text-[0.8rem] font-bold text-brand-950">
             {t("landing.scenariosVisualTab1RatingLabel")}{" "}
             <span className="text-red-500">*</span>
-            <span className="text-xs text-slate-400">ⓘ</span>
+            <span className="text-xs text-neutral-400">ⓘ</span>
           </label>
           <div className="mt-2 sm:mt-3 flex flex-col gap-1.5 sm:gap-2.5">
             {stars.map((star) => (
               <label
                 key={star}
-                className="flex cursor-pointer items-center gap-2 text-[0.75rem] font-semibold text-[#4a5568]"
+                className="flex cursor-pointer items-center gap-2 text-[0.75rem] font-semibold text-neutral-600"
               >
                 <input
                   type="checkbox"
-                  className="h-[14px] w-[14px] rounded-[4px] border border-[#cbd5e1] accent-[#4f46e5]"
+                  className="h-[14px] w-[14px] rounded-[4px] border border-neutral-300 accent-brand-600"
                   checked={star >= 4}
                   readOnly
                 />
@@ -114,8 +114,8 @@ export function ScenarioRatings({ t, language }: ScenarioProps) {
             ))}
           </div>
         </div>
-        <div className="h-px bg-[#edf2f7]" />
-        <div className="flex cursor-pointer items-center justify-between text-xs font-semibold text-indigo-600">
+        <div className="h-px bg-neutral-100" />
+        <div className="flex cursor-pointer items-center justify-between text-xs font-semibold text-brand-600">
           <span>∨ {t("landing.scenariosVisualTab1AdditionalSettings")}</span>
         </div>
       </div>
@@ -128,7 +128,7 @@ export function ScenarioBlacklist({ t }: ScenarioProps) {
   return (
     <BrowserMockup headerTitle={t("landing.scenariosVisualTab2Header")}>
       <div className="space-y-2.5 p-4 sm:p-6">
-        <p className="mb-2 text-[0.8rem] leading-[1.5] text-[#4a5568]">
+        <p className="mb-2 text-[0.8rem] leading-[1.5] text-neutral-600">
           {t("landing.scenariosVisualTab2Desc")}
         </p>
         <div className="mt-1.5 sm:mt-2 flex flex-wrap gap-1.5 sm:gap-2">
@@ -157,7 +157,7 @@ export function ScenarioWhitelist({ t }: ScenarioProps) {
   return (
     <BrowserMockup headerTitle={t("landing.scenariosVisualTab3Header")}>
       <div className="space-y-2.5 p-4 sm:p-6">
-        <p className="mb-2 text-[0.8rem] leading-[1.5] text-[#4a5568]">
+        <p className="mb-2 text-[0.8rem] leading-[1.5] text-neutral-600">
           {t("landing.scenariosVisualTab3Desc")}
         </p>
         <div className="mt-1.5 sm:mt-2 flex flex-wrap gap-1.5 sm:gap-2">
@@ -185,7 +185,7 @@ export function ScenarioMedia({ t }: ScenarioProps) {
   return (
     <BrowserMockup headerTitle={t("landing.scenariosVisualTab4Header")}>
       <div className="space-y-3 sm:space-y-4 p-4 sm:p-6">
-        <p className="mb-2 text-[0.8rem] leading-[1.5] text-[#4a5568]">
+        <p className="mb-2 text-[0.8rem] leading-[1.5] text-neutral-600">
           {t("landing.scenariosVisualTab4Desc")}
         </p>
         <div className="flex flex-col gap-2 sm:gap-3">
@@ -193,11 +193,11 @@ export function ScenarioMedia({ t }: ScenarioProps) {
             <input
               type="radio"
               name="media_action"
-              className="mt-0.5 h-[14px] w-[14px] rounded-full border border-[#cbd5e1] accent-[#4f46e5]"
+              className="mt-0.5 h-[14px] w-[14px] rounded-full border border-neutral-300 accent-brand-600"
               checked={false}
               readOnly
             />
-            <span className="text-xs font-semibold text-slate-800">
+            <span className="text-xs font-semibold text-neutral-800">
               {t("landing.scenariosVisualTab4OptionNotImportant")}
             </span>
           </label>
@@ -205,15 +205,15 @@ export function ScenarioMedia({ t }: ScenarioProps) {
             <input
               type="radio"
               name="media_action"
-              className="mt-0.5 h-[14px] w-[14px] rounded-full border border-[#cbd5e1] accent-[#4f46e5]"
+              className="mt-0.5 h-[14px] w-[14px] rounded-full border border-neutral-300 accent-brand-600"
               checked
               readOnly
             />
             <div className="flex flex-col">
-              <span className="text-xs font-semibold text-slate-800">
+              <span className="text-xs font-semibold text-neutral-800">
                 {t("landing.scenariosVisualTab4OptionOnlyWithMedia")}
               </span>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-xs text-neutral-400">
                 {t("landing.scenariosVisualTab4OptionOnlyWithMediaDesc")}
               </span>
             </div>
@@ -222,11 +222,11 @@ export function ScenarioMedia({ t }: ScenarioProps) {
             <input
               type="radio"
               name="media_action"
-              className="mt-0.5 h-[14px] w-[14px] rounded-full border border-[#cbd5e1] accent-[#4f46e5]"
+              className="mt-0.5 h-[14px] w-[14px] rounded-full border border-neutral-300 accent-brand-600"
               checked={false}
               readOnly
             />
-            <span className="text-xs font-semibold text-slate-800">
+            <span className="text-xs font-semibold text-neutral-800">
               {t("landing.scenariosVisualTab4OptionOnlyWithoutMedia")}
             </span>
           </label>

@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   const ruContent = (
     <>
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">1. Общие положения</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">1. Общие положения</h2>
         <p className="mb-4">
           Настоящая Политика конфиденциальности (далее — «Политика») определяет порядок обработки и защиты персональной информации пользователей (далее — «Пользователь» или «Вы»), которую Индивидуальный предприниматель Лебедева Екатерина Владимировна (далее — «Оператор» или «Мы») может получить во время использования Пользователем веб-сайта reAnswer и связанных с ним сервисов (далее — «Сайт»).
         </p>
@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">2. Реквизиты оператора</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">2. Реквизиты оператора</h2>
         <p className="mb-4">
           Обработку персональных данных Пользователей осуществляет:
           <br />
@@ -31,14 +31,14 @@ export default function PrivacyPolicyPage() {
           <br />
           ОГРН/ОГРНИП: 326370000028346
           <br />
-          Контактный e-mail: <a href="mailto:lebedevaekw@yandex.ru" className="text-indigo-600 hover:underline">lebedevaekw@yandex.ru</a>
+          Контактный e-mail: <a href="mailto:lebedevaekw@yandex.ru" className="text-brand-600 hover:underline">lebedevaekw@yandex.ru</a>
           <br />
-          Контактный телефон: <a href="tel:+79106974491" className="text-indigo-600 hover:underline">+7 910 697-44-91</a>
+          Контактный телефон: <a href="tel:+79106974491" className="text-brand-600 hover:underline">+7 910 697-44-91</a>
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">3. Категории обрабатываемых данных</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">3. Категории обрабатываемых данных</h2>
         <p className="mb-2">Мы можем собирать и обрабатывать следующие типы данных:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li><strong>Регистрационная информация:</strong> Имя (ФИО), адрес электронной почты, пароль (хранится в зашифрованном виде).</li>
@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">4. Цели обработки персональных данных</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">4. Цели обработки персональных данных</h2>
         <p className="mb-2">Мы обрабатываем Ваши персональные данные исключительно для достижения следующих целей:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Предоставление доступа к функционалу Сайта, включая автоматизацию работы с отзывами на маркетплейсе Wildberries.</li>
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">5. Безопасность и шифрование данных</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">5. Безопасность и шифрование данных</h2>
         <p className="mb-4">
           Мы принимаем все необходимые организационные, административные и технические меры для защиты персональных данных от несанкционированного доступа, изменения, раскрытия или уничтожения.
         </p>
@@ -70,24 +70,24 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">6. Передача третьим лицам</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">6. Передача третьим лицам</h2>
         <p className="mb-4">
           Мы не продаем, не обмениваем и не передаем Ваши персональные данные третьим лицам. Исключение составляют случаи предоставления информации государственным органам в соответствии с требованиями законодательства Российской Федерации.
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">7. Ваши права и отзыв согласия</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">7. Ваши права и отзыв согласия</h2>
         <p className="mb-4">
           Вы имеете право на доступ к своим персональным данным, их уточнение, блокирование или уничтожение в случае, если данные являются неполными, устаревшими или неточными.
         </p>
         <p className="mb-4">
-          Вы можете в любой момент отозвать свое согласие на обработку персональных данных, направив соответствующее заявление по адресу электронной почты: <a href="mailto:lebedevaekw@yandex.ru" className="text-indigo-600 hover:underline">lebedevaekw@yandex.ru</a>. После получения Вашего обращения мы прекратим обработку данных и удалим Ваш аккаунт в установленные законом сроки, за исключением сведений, хранение которых обязательно в соответствии с законом.
+          Вы можете в любой момент отозвать свое согласие на обработку персональных данных, направив соответствующее заявление по адресу электронной почты: <a href="mailto:lebedevaekw@yandex.ru" className="text-brand-600 hover:underline">lebedevaekw@yandex.ru</a>. После получения Вашего обращения мы прекратим обработку данных и удалим Ваш аккаунт в установленные законом сроки, за исключением сведений, хранение которых обязательно в соответствии с законом.
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">8. Изменения в Политике конфиденциальности</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">8. Изменения в Политике конфиденциальности</h2>
         <p className="mb-4">
           Мы оставляем за собой право вносить изменения в настоящую Политику. Новая редакция вступает в силу с момента ее публикации на Сайте. Мы рекомендуем Пользователям регулярно проверять эту страницу на предмет изменений.
         </p>
@@ -98,7 +98,7 @@ export default function PrivacyPolicyPage() {
   const enContent = (
     <>
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">1. General Provisions</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">1. General Provisions</h2>
         <p className="mb-4">
           This Privacy Policy (hereinafter referred to as the "Policy") governs the processing and protection of personal information of users (hereinafter referred to as the "User" or "You") that Individual Entrepreneur Lebedeva Ekaterina Vladimirovna (hereinafter referred to as the "Operator" or "We") may obtain while the User is using the reAnswer website and related services (hereinafter referred to as the "Site").
         </p>
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">2. Operator Details</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">2. Operator Details</h2>
         <p className="mb-4">
           The processing of Users\' personal data is carried out by:
           <br />
@@ -118,14 +118,14 @@ export default function PrivacyPolicyPage() {
           <br />
           OGRN/OGRNIP: 326370000028346
           <br />
-          Contact Email: <a href="mailto:lebedevaekw@yandex.ru" className="text-indigo-600 hover:underline">lebedevaekw@yandex.ru</a>
+          Contact Email: <a href="mailto:lebedevaekw@yandex.ru" className="text-brand-600 hover:underline">lebedevaekw@yandex.ru</a>
           <br />
-          Contact Phone: <a href="tel:+79106974491" className="text-indigo-600 hover:underline">+7 910 697-44-91</a>
+          Contact Phone: <a href="tel:+79106974491" className="text-brand-600 hover:underline">+7 910 697-44-91</a>
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">3. Categories of Processed Data</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">3. Categories of Processed Data</h2>
         <p className="mb-2">We may collect and process the following types of data:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li><strong>Registration Info:</strong> Name, email address, password (stored encrypted).</li>
@@ -136,7 +136,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">4. Purposes of Data Processing</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">4. Purposes of Data Processing</h2>
         <p className="mb-2">We process your personal data solely to achieve the following goals:</p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>Providing access to the Site\'s features, including automating responses to Wildberries reviews.</li>
@@ -147,7 +147,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">5. Data Security and Encryption</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">5. Data Security and Encryption</h2>
         <p className="mb-4">
           We take all necessary organizational, administrative, and technical measures to protect personal data from unauthorized access, modification, disclosure, or destruction.
         </p>
@@ -157,24 +157,24 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">6. Third-Party Disclosures</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">6. Third-Party Disclosures</h2>
         <p className="mb-4">
           We do not sell, trade, or transfer your personal data to third parties. This does not include providing information to government authorities in accordance with the requirements of the legislation of the Russian Federation.
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">7. Your Rights and Revoking Consent</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">7. Your Rights and Revoking Consent</h2>
         <p className="mb-4">
           You have the right to access your personal data, clarify it, block it, or destroy it if the data is incomplete, outdated, or inaccurate.
         </p>
         <p className="mb-4">
-          You can revoke your consent to the processing of personal data at any time by sending a request to our email: <a href="mailto:lebedevaekw@yandex.ru" className="text-indigo-600 hover:underline">lebedevaekw@yandex.ru</a>. Upon receipt of your request, we will cease processing and delete your account within legally established terms, except for information mandatory for storage by law.
+          You can revoke your consent to the processing of personal data at any time by sending a request to our email: <a href="mailto:lebedevaekw@yandex.ru" className="text-brand-600 hover:underline">lebedevaekw@yandex.ru</a>. Upon receipt of your request, we will cease processing and delete your account within legally established terms, except for information mandatory for storage by law.
         </p>
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">8. Changes to the Privacy Policy</h2>
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">8. Changes to the Privacy Policy</h2>
         <p className="mb-4">
           We reserve the right to modify this Policy. The new version takes effect upon its publication on the Site. We encourage Users to regularly check this page for changes.
         </p>

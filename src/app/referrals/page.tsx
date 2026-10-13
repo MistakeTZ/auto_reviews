@@ -10,7 +10,6 @@ import {
   Gift,
   Copy,
   Check,
-  Sparkles,
   AlertCircle,
   ArrowRight,
   UserPlus,
@@ -20,6 +19,7 @@ import {
 import confetti from "canvas-confetti";
 import { formatDateTime } from "@/lib/formatDateTime";
 import { trackMetrikaGoal } from "@/lib/metrika";
+import { toast } from "@/components/ui/Feedback";
 
 function ReferralsPageContent() {
   const {
@@ -221,7 +221,7 @@ function ReferralsPageContent() {
         throw new Error("Failed to get checkout link");
       }
     } catch (err: any) {
-      alert(err.message || t("referrals.paymentFailed"));
+      toast.error(err.message || t("referrals.paymentFailed"));
     } finally {
       setPurchasing(false);
     }
@@ -231,19 +231,19 @@ function ReferralsPageContent() {
     <div className="pt-24 px-4 pb-8 md:p-8 w-full max-w-5xl mx-auto space-y-8 animate-fade-in">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-          <Gift className="text-purple-600" size={32} />
+        <h1 className="text-3xl font-bold text-neutral-900 tracking-tight flex items-center gap-2">
+          <Gift className="text-brand-600" size={32} />
           {t("referrals.title")}
         </h1>
-        <p className="text-slate-500 font-medium mt-1">{t("referrals.sub")}</p>
+        <p className="text-neutral-500 font-medium mt-1">{t("referrals.sub")}</p>
       </div>
 
       {/* Payment Verification Alerts */}
       {paymentVerifying && (
-        <Card className="border border-indigo-200 bg-indigo-50/50 backdrop-blur-xl rounded-3xl p-6 flex flex-col md:flex-row items-center gap-4 animate-pulse">
-          <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 shrink-0">
+        <Card className="border border-brand-200 bg-brand-50/50 rounded-3xl p-6 flex flex-col md:flex-row items-center gap-4 animate-pulse">
+          <div className="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 shrink-0">
             <svg
-              className="animate-spin h-6 w-6 text-indigo-600"
+              className="animate-spin h-6 w-6 text-brand-600"
               fill="none"
               viewBox="0 0 24 24"
             >
@@ -263,10 +263,10 @@ function ReferralsPageContent() {
             </svg>
           </div>
           <div className="text-center md:text-left space-y-1">
-            <h3 className="font-extrabold text-slate-900 text-lg">
+            <h3 className="font-bold text-neutral-900 text-lg">
               Checking payment status...
             </h3>
-            <p className="text-slate-500 text-sm font-semibold">
+            <p className="text-neutral-500 text-sm font-semibold">
               Please wait while we verify your payment with YooKassa. This takes
               a few seconds.
             </p>
@@ -275,15 +275,15 @@ function ReferralsPageContent() {
       )}
 
       {paymentVerifyStatus === "success" && (
-        <Card className="border border-emerald-200 bg-emerald-50/50 backdrop-blur-xl rounded-3xl p-6 flex flex-col md:flex-row items-center gap-4">
+        <Card className="border border-emerald-200 bg-emerald-50/50 rounded-3xl p-6 flex flex-col md:flex-row items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
             <Check size={24} className="text-emerald-600" />
           </div>
           <div className="text-center md:text-left space-y-1">
-            <h3 className="font-extrabold text-slate-900 text-lg">
+            <h3 className="font-bold text-neutral-900 text-lg">
               Payment Successful!
             </h3>
-            <p className="text-slate-500 text-sm font-semibold">
+            <p className="text-neutral-500 text-sm font-semibold">
               Your premium subscription has been successfully activated. Enjoy
               full access!
             </p>
@@ -292,15 +292,15 @@ function ReferralsPageContent() {
       )}
 
       {paymentVerifyStatus === "error" && (
-        <Card className="border border-red-200 bg-red-50/50 backdrop-blur-xl rounded-3xl p-6 flex flex-col md:flex-row items-center gap-4">
+        <Card className="border border-red-200 bg-red-50/50 rounded-3xl p-6 flex flex-col md:flex-row items-center gap-4">
           <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-600 shrink-0">
             <ShieldAlert size={24} className="text-red-600" />
           </div>
           <div className="text-center md:text-left space-y-1">
-            <h3 className="font-extrabold text-slate-900 text-lg">
+            <h3 className="font-bold text-neutral-900 text-lg">
               Payment verification delayed or failed
             </h3>
-            <p className="text-slate-500 text-sm font-semibold">
+            <p className="text-neutral-500 text-sm font-semibold">
               We couldn't verify your payment automatically. If you've been
               charged, please refresh the page in a few moments or contact
               support.
@@ -312,10 +312,10 @@ function ReferralsPageContent() {
       {/* Grid: Subscription & Invite Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Subscription Status Card */}
-        <Card className="border border-slate-200 shadow-md rounded-3xl overflow-hidden bg-white/70 backdrop-blur-xl relative">
-          <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
-            <CardTitle className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-              <CreditCard className="text-indigo-600" size={20} />
+        <Card className="border border-neutral-200 shadow-md rounded-3xl overflow-hidden bg-white relative">
+          <CardHeader className="border-b border-neutral-100 bg-neutral-50/50 py-4 px-6">
+            <CardTitle className="text-lg font-bold text-neutral-800 flex items-center gap-2">
+              <CreditCard className="text-brand-600" size={20} />
               {t("referrals.subscriptionStatus")}
             </CardTitle>
           </CardHeader>
@@ -323,10 +323,10 @@ function ReferralsPageContent() {
             <div>
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                  <p className="text-xs text-neutral-400 font-bold">
                     {t("referrals.currentPlan")}
                   </p>
-                  <h3 className="text-xl font-black text-slate-900 mt-1">
+                  <h3 className="text-xl font-bold text-neutral-900 mt-1">
                     {!hasActiveSubscription
                       ? t("subscription.expiredPlan")
                       : tariffType === "trial"
@@ -340,11 +340,11 @@ function ReferralsPageContent() {
                       {t("referrals.expired")}
                     </span>
                   ) : tariffType === "trial" ? (
-                    <span className="bg-amber-50 text-amber-700 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm animate-pulse">
+                    <span className="bg-amber-50 text-amber-700 border border-amber-200 px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm">
                       {t("referrals.trialActive")}
                     </span>
                   ) : (
-                    <span className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-md shadow-indigo-500/25">
+                    <span className="bg-brand-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-md">
                       {t("referrals.premium")}
                     </span>
                   )}
@@ -353,7 +353,7 @@ function ReferralsPageContent() {
 
               {subscriptionExpiresAt ? (
                 <div className="space-y-2">
-                  <div className="flex justify-between text-sm font-semibold text-slate-600">
+                  <div className="flex justify-between text-sm font-semibold text-neutral-600">
                     <span>
                       {daysInfo.status === "active"
                         ? t("subscription.activeDaysLeft").replace(
@@ -365,21 +365,21 @@ function ReferralsPageContent() {
                             String(daysInfo.days),
                           )}
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-neutral-400">
                       {t("referrals.expiryLabel")}:{" "}
                       {formatDateTime(subscriptionExpiresAt)}
                     </span>
                   </div>
 
                   {/* Progress Bar */}
-                  <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
+                  <div className="w-full bg-neutral-100 rounded-full h-3 overflow-hidden border border-neutral-200">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         !hasActiveSubscription
                           ? "bg-red-400"
                           : tariffType === "trial"
                             ? "bg-amber-500"
-                            : "bg-gradient-to-r from-indigo-500 to-purple-600"
+                            : "bg-brand-500"
                       }`}
                       style={{
                         width: !hasActiveSubscription
@@ -390,9 +390,9 @@ function ReferralsPageContent() {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 bg-slate-50 border border-slate-200/60 rounded-2xl flex items-center gap-3">
+                <div className="p-4 bg-neutral-50 border border-neutral-200/60 rounded-2xl flex items-center gap-3">
                   <AlertCircle className="text-amber-500 shrink-0" size={20} />
-                  <p className="text-sm font-medium text-slate-600">
+                  <p className="text-sm font-medium text-neutral-600">
                     {t("referrals.noActivePlanHint")}
                   </p>
                 </div>
@@ -411,23 +411,23 @@ function ReferralsPageContent() {
         </Card>
 
         {/* Invite Friends Card */}
-        <Card className="border border-slate-200 shadow-md rounded-3xl overflow-hidden bg-white/70 backdrop-blur-xl relative">
-          <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
-            <CardTitle className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-              <UserPlus className="text-purple-600" size={20} />
+        <Card className="border border-neutral-200 shadow-md rounded-3xl overflow-hidden bg-white relative">
+          <CardHeader className="border-b border-neutral-100 bg-neutral-50/50 py-4 px-6">
+            <CardTitle className="text-lg font-bold text-neutral-800 flex items-center gap-2">
+              <UserPlus className="text-brand-600" size={20} />
               {t("referrals.inviteFriends")}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6 space-y-6 h-72 flex flex-col justify-between">
             <div>
-              <p className="text-slate-500 text-sm font-semibold leading-relaxed">
+              <p className="text-neutral-500 text-sm font-semibold leading-relaxed">
                 {t("referrals.rewardsDesc")}
               </p>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-neutral-400 mb-1.5">
                   {t("referrals.referralCode")}
                 </label>
                 <div className="flex gap-2">
@@ -456,21 +456,20 @@ function ReferralsPageContent() {
       {/* Grid: Apply Referrer & Upgrade Premium */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Upgrade Premium Card */}
-        <Card className="border border-indigo-200 shadow-lg rounded-3xl overflow-hidden bg-gradient-to-br from-indigo-50/40 via-purple-50/20 to-white relative">
+        <Card className="border border-brand-200 shadow-lg rounded-3xl overflow-hidden bg-white relative">
           {/* Subtle sparkles badge */}
-          <div className="absolute top-4 right-4 bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm animate-pulse">
-            <Sparkles size={10} />
+          <div className="absolute top-4 right-4 bg-brand-100 text-brand-800 border border-brand-200 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
             {t("referrals.bestOffer")}
           </div>
 
-          <CardHeader className="border-b border-indigo-100 bg-indigo-50/30 py-4 px-6">
-            <CardTitle className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-              <Sparkles className="text-indigo-600" size={20} />
+          <CardHeader className="border-b border-brand-100 bg-brand-50/30 py-4 px-6">
+            <CardTitle className="text-lg font-bold text-neutral-800 flex items-center gap-2">
+              <CreditCard className="text-brand-600" size={20} />
               {t("referrals.buyTitle")}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6 space-y-4">
-            <p className="text-sm text-slate-500 font-semibold leading-relaxed">
+            <p className="text-sm text-neutral-500 font-semibold leading-relaxed">
               {t("referrals.buyDesc")}
             </p>
 
@@ -482,28 +481,28 @@ function ReferralsPageContent() {
                   onClick={() => setSelectedPlan(option.id as any)}
                   className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex justify-between items-center relative overflow-hidden ${
                     selectedPlan === option.id
-                      ? "border-indigo-600 bg-indigo-50/40"
-                      : "border-slate-200 hover:border-slate-300 bg-white"
+                      ? "border-brand-600 bg-brand-50/40"
+                      : "border-neutral-200 hover:border-neutral-300 bg-white"
                   }`}
                 >
                   {option.badge && (
-                    <div className="absolute top-1 right-0 bg-indigo-600 text-white text-[8px] font-black uppercase px-2 py-0.5 rounded-bl-xl">
+                    <div className="absolute top-1 right-0 bg-brand-600 text-white text-xs font-bold px-2 py-0.5 rounded-bl-xl">
                       {option.badge}
                     </div>
                   )}
                   <div>
-                    <p className="font-extrabold text-sm text-slate-800">
+                    <p className="font-bold text-sm text-neutral-800">
                       {option.title}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-neutral-500 mt-0.5">
                       {option.desc}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="font-black text-slate-900 text-lg">
+                    <span className="font-bold text-neutral-900 text-lg">
                       {option.price}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-bold block uppercase">
+                    <span className="text-xs text-neutral-400 font-bold block">
                       {t("referrals.buyPeriod")}
                     </span>
                   </div>
@@ -514,7 +513,7 @@ function ReferralsPageContent() {
             <Button
               onClick={handleBuySubscription}
               disabled={purchasing}
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-xl shadow-indigo-600/20 transition-all active:scale-95 text-sm mt-3"
+              className="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all text-sm mt-3"
             >
               <CreditCard size={18} />
               {purchasing ? t("referrals.processing") : t("referrals.buyBtn")}
@@ -531,10 +530,10 @@ function ReferralsPageContent() {
         </Card>
 
         {/* Invited Friends List */}
-        <Card className="border border-slate-200 shadow-md rounded-3xl overflow-hidden bg-white/70 backdrop-blur-xl">
-          <CardHeader className="border-b border-slate-100 bg-slate-50/50 py-4 px-6">
-            <CardTitle className="text-lg font-extrabold text-slate-800 flex items-center gap-2">
-              <Gift className="text-purple-600" size={20} />
+        <Card className="border border-neutral-200 shadow-md rounded-3xl overflow-hidden bg-white">
+          <CardHeader className="border-b border-neutral-100 bg-neutral-50/50 py-4 px-6">
+            <CardTitle className="text-lg font-bold text-neutral-800 flex items-center gap-2">
+              <Gift className="text-brand-600" size={20} />
               {t("referrals.friendsTitle")}
             </CardTitle>
           </CardHeader>
@@ -543,20 +542,20 @@ function ReferralsPageContent() {
               <div className="overflow-x-auto w-full">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50/30 text-slate-400 text-xs font-bold uppercase tracking-wider">
+                    <tr className="border-b border-neutral-100 bg-neutral-50/30 text-neutral-400 text-xs font-bold">
                       <th className="px-6 py-4">{t("referrals.friendName")}</th>
                       <th className="px-6 py-4 text-right">
                         {t("referrals.friendStatus")}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-neutral-100">
                     {referrals.map((friend: any) => (
                       <tr
                         key={friend.id}
-                        className="text-sm font-semibold hover:bg-slate-50/50 transition-colors"
+                        className="text-sm font-semibold hover:bg-neutral-50/50 transition-colors"
                       >
-                        <td className="px-6 py-4 text-slate-900">
+                        <td className="px-6 py-4 text-neutral-900">
                           {friend.name}
                         </td>
                         <td className="px-6 py-4 text-right">
@@ -565,7 +564,7 @@ function ReferralsPageContent() {
                               {t("referrals.friendTrialStarted")}
                             </span>
                           ) : (
-                            <span className="inline-block bg-slate-100 text-slate-500 border border-slate-200/60 px-2.5 py-1 rounded-lg text-xs font-bold">
+                            <span className="inline-block bg-neutral-100 text-neutral-500 border border-neutral-200/60 px-2.5 py-1 rounded-lg text-xs font-bold">
                               {t("referrals.friendNoTrial")}
                             </span>
                           )}
@@ -576,12 +575,12 @@ function ReferralsPageContent() {
                 </table>
               </div>
             ) : (
-              <div className="text-center py-8 text-slate-500 font-medium">
+              <div className="text-center py-8 text-neutral-500 font-medium">
                 <span className="text-4xl block mb-2">👋</span>
-                <p className="text-sm font-bold text-slate-700 mb-1">
+                <p className="text-sm font-bold text-neutral-700 mb-1">
                   {t("referrals.noReferralsYet")}
                 </p>
-                <p className="text-sm text-slate-400 max-w-sm mx-auto">
+                <p className="text-sm text-neutral-400 max-w-sm mx-auto">
                   {t("referrals.noFriendsYet")}
                 </p>
               </div>
@@ -597,7 +596,7 @@ export default function ReferralsPage() {
   return (
     <Suspense
       fallback={
-        <div className="pt-32 text-center text-slate-500 font-bold">
+        <div className="pt-32 text-center text-neutral-500 font-bold">
           Loading...
         </div>
       }

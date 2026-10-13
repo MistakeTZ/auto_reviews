@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "-p", "3005"],
+      "env": { "NEXT_PUBLIC_API_URL": "http://localhost:8010/api" },
+      "port": 3005
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "HOME=/tmp",
+        "DATABASE_URL=sqlite:////private/tmp/claude-501/-Users-swan-Projects-Python-AutoReviews/6484ce39-1a7a-4dc9-a7e1-5a4dc97be4ae/scratchpad/dev.db",
+        "/Users/swan/Projects/Python/AutoReviews/venv/bin/python", "-m", "uvicorn", "main:app",
+        "--app-dir", "/Users/swan/Projects/Python/AutoReviews/backend", "--port", "8010"
+      ],
+      "port": 8010
+    }
+  ]
+}

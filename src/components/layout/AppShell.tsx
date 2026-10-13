@@ -6,6 +6,7 @@ import { useAppStore } from "@/store/useAppStore";
 import Sidebar from "@/components/layout/Sidebar";
 import CookieBanner from "@/components/layout/CookieBanner";
 import AppFooter from "@/components/layout/AppFooter";
+import { FeedbackHost } from "@/components/ui/Feedback";
 
 const PUBLIC_PATHS = new Set([
   "/",
@@ -56,6 +57,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         className={footerClassName}
       />
       <CookieBanner />
+      <FeedbackHost />
     </div>
   );
 }

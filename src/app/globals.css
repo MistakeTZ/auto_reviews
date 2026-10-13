@@ -1,54 +1,88 @@
 @import "tailwindcss";
 
+/*
+  Design tokens — the single source of truth for color, type and shape.
+  Rebranding = editing this file. Components use `brand-*` (reAnswer),
+  `accent-*` (reSpam) and `neutral-*`; never raw indigo/violet/slate.
+*/
+
 :root {
-  /* Core Backgrounds - Soft airy feel */
-  --background: #f8fafc;
-  /* slate-50 */
-  --foreground: #0f172a;
-  /* slate-900 */
-
-  /* Brand Colors - Modern Indigo */
-  --primary: #4f46e5;
-  /* indigo-600 */
-  --primary-foreground: #ffffff;
-
-  /* Surface Elements (Cards, Panels) */
+  --background: #f8f8f6;
+  --foreground: #1c1b19;
   --surface: #ffffff;
-  --surface-foreground: #1e293b;
-  /* slate-800 */
-
-  /* UI Elements */
-  --border: #e2e8f0;
-  /* slate-200 */
-  --input: #f1f5f9;
-  /* slate-100 */
-  --ring: #4f46e5;
-
-  /* Global Border Radius - Softer curves */
-  --radius: 1rem;
+  --border: #e4e3df;
+  --ring: #344f8a;
 }
 
-@theme inline {
+@theme {
+  /* reAnswer — navy ink, taken from the original landing identity */
+  --color-brand-50: #f2f5fa;
+  --color-brand-100: #e2e8f3;
+  --color-brand-200: #c3cee6;
+  --color-brand-300: #93a6cf;
+  --color-brand-400: #5f78ad;
+  --color-brand-500: #344f8a;
+  --color-brand-600: #1f366c;
+  --color-brand-700: #1a2e5c;
+  --color-brand-800: #15254b;
+  --color-brand-900: #101d3b;
+  --color-brand-950: #0a192f;
+
+  /* reSpam — burnt orange */
+  --color-accent-50: #fdf5f0;
+  --color-accent-100: #fae6d9;
+  --color-accent-200: #f4c9b0;
+  --color-accent-300: #eca37e;
+  --color-accent-400: #e2774a;
+  --color-accent-500: #d65a2b;
+  --color-accent-600: #bd4620;
+  --color-accent-700: #9c381d;
+  --color-accent-800: #7e301d;
+  --color-accent-900: #67291b;
+  --color-accent-950: #38120b;
+
+  /* Warm neutrals (replaces Tailwind's cool slate) */
+  --color-neutral-50: #f8f8f6;
+  --color-neutral-100: #f1f1ee;
+  --color-neutral-200: #e4e3df;
+  --color-neutral-300: #cfcdc7;
+  --color-neutral-400: #a19e96;
+  --color-neutral-500: #75726b;
+  --color-neutral-600: #57554f;
+  --color-neutral-700: #43413c;
+  --color-neutral-800: #2c2b28;
+  --color-neutral-900: #1c1b19;
+  --color-neutral-950: #0f0f0e;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-surface: var(--surface);
-  --color-surface-foreground: var(--surface-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-xl: var(--radius);
-  --radius-lg: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 6px);
-  --radius-sm: calc(var(--radius) - 8px);
+  /* Tighter corners: controls 6–8px, cards 12px, nothing bigger */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 14px;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 150ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {
-
   *,
   ::before,
   ::after {
@@ -71,8 +105,29 @@
     overflow-x: clip;
   }
 
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
   ::selection {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

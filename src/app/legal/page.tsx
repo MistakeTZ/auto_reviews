@@ -38,7 +38,7 @@ export default function LegalInfoPage() {
     >
       <div className="space-y-8">
         {/* Intro */}
-        <p className="text-slate-600">
+        <p className="text-neutral-600">
           {isRu
             ? "В данном разделе представлены официальные регистрационные данные и реквизиты лица, являющегося владельцем и оператором сервиса reAnswer. Информация размещена в соответствии с законодательством Российской Федерации."
             : "This section provides official registration credentials of the entity that owns and operates the reAnswer service. The details are published in accordance with the legislation of the Russian Federation."}
@@ -47,24 +47,24 @@ export default function LegalInfoPage() {
         {/* Info Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
           {/* Card 1: Full Name */}
-          <div className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white transition-all flex flex-col justify-between group">
+          <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white transition-all flex flex-col justify-between group">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-600 flex items-center justify-center shrink-0">
                 <User size={20} />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-neutral-400 block mb-1">
                   {isRu ? "Наименование" : "Entity Name"}
                 </span>
-                <p className="font-bold text-slate-800 text-sm md:text-base leading-snug">
+                <p className="font-bold text-neutral-800 text-sm md:text-base leading-snug">
                   {legalDetails.name}
                 </p>
               </div>
             </div>
-            <div className="flex justify-end mt-4 pt-3 border-t border-slate-100">
+            <div className="flex justify-end mt-4 pt-3 border-t border-neutral-100">
               <button
                 onClick={() => copyToClipboard(legalDetails.name, "name")}
-                className="text-xs font-semibold text-slate-400 hover:text-indigo-600 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs font-semibold text-neutral-400 hover:text-brand-600 flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedField === "name" ? (
                   <>
@@ -73,7 +73,7 @@ export default function LegalInfoPage() {
                   </>
                 ) : (
                   <>
-                    <Copy size={13} className="group-hover:scale-105 transition-transform" />
+                    <Copy size={13} className="transition-transform" />
                     <span>{isRu ? "Копировать" : "Copy"}</span>
                   </>
                 )}
@@ -82,24 +82,24 @@ export default function LegalInfoPage() {
           </div>
 
           {/* Card 2: Short Name */}
-          <div className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white transition-all flex flex-col justify-between group">
+          <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white transition-all flex flex-col justify-between group">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-600 flex items-center justify-center shrink-0">
                 <Shield size={20} />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-neutral-400 block mb-1">
                   {isRu ? "Сокращенное наименование" : "Shortened Name"}
                 </span>
-                <p className="font-bold text-slate-800 text-base leading-snug">
+                <p className="font-bold text-neutral-800 text-base leading-snug">
                   {legalDetails.shortName}
                 </p>
               </div>
             </div>
-            <div className="flex justify-end mt-4 pt-3 border-t border-slate-100">
+            <div className="flex justify-end mt-4 pt-3 border-t border-neutral-100">
               <button
                 onClick={() => copyToClipboard(legalDetails.shortName, "shortName")}
-                className="text-xs font-semibold text-slate-400 hover:text-indigo-600 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs font-semibold text-neutral-400 hover:text-brand-600 flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedField === "shortName" ? (
                   <>
@@ -108,7 +108,7 @@ export default function LegalInfoPage() {
                   </>
                 ) : (
                   <>
-                    <Copy size={13} className="group-hover:scale-105 transition-transform" />
+                    <Copy size={13} className="transition-transform" />
                     <span>{isRu ? "Копировать" : "Copy"}</span>
                   </>
                 )}
@@ -117,24 +117,24 @@ export default function LegalInfoPage() {
           </div>
 
           {/* Card 3: INN */}
-          <div className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white transition-all flex flex-col justify-between group">
+          <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white transition-all flex flex-col justify-between group">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-600 flex items-center justify-center shrink-0">
                 <Landmark size={20} />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-neutral-400 block mb-1">
                   ИНН
                 </span>
-                <p className="font-mono font-bold text-slate-800 text-lg leading-none">
+                <p className="font-mono font-bold text-neutral-800 text-lg leading-none">
                   {legalDetails.inn}
                 </p>
               </div>
             </div>
-            <div className="flex justify-end mt-4 pt-3 border-t border-slate-100">
+            <div className="flex justify-end mt-4 pt-3 border-t border-neutral-100">
               <button
                 onClick={() => copyToClipboard(legalDetails.inn, "inn")}
-                className="text-xs font-semibold text-slate-400 hover:text-indigo-600 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs font-semibold text-neutral-400 hover:text-brand-600 flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedField === "inn" ? (
                   <>
@@ -143,7 +143,7 @@ export default function LegalInfoPage() {
                   </>
                 ) : (
                   <>
-                    <Copy size={13} className="group-hover:scale-105 transition-transform" />
+                    <Copy size={13} className="transition-transform" />
                     <span>{isRu ? "Копировать" : "Copy"}</span>
                   </>
                 )}
@@ -152,24 +152,24 @@ export default function LegalInfoPage() {
           </div>
 
           {/* Card 4: OGRNIP */}
-          <div className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white transition-all flex flex-col justify-between group">
+          <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white transition-all flex flex-col justify-between group">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-600 flex items-center justify-center shrink-0">
                 <Landmark size={20} />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-neutral-400 block mb-1">
                   ОГРН / ОГРНИП
                 </span>
-                <p className="font-mono font-bold text-slate-800 text-lg leading-none">
+                <p className="font-mono font-bold text-neutral-800 text-lg leading-none">
                   {legalDetails.ogrnip}
                 </p>
               </div>
             </div>
-            <div className="flex justify-end mt-4 pt-3 border-t border-slate-100">
+            <div className="flex justify-end mt-4 pt-3 border-t border-neutral-100">
               <button
                 onClick={() => copyToClipboard(legalDetails.ogrnip, "ogrnip")}
-                className="text-xs font-semibold text-slate-400 hover:text-indigo-600 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs font-semibold text-neutral-400 hover:text-brand-600 flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedField === "ogrnip" ? (
                   <>
@@ -178,7 +178,7 @@ export default function LegalInfoPage() {
                   </>
                 ) : (
                   <>
-                    <Copy size={13} className="group-hover:scale-105 transition-transform" />
+                    <Copy size={13} className="transition-transform" />
                     <span>{isRu ? "Копировать" : "Copy"}</span>
                   </>
                 )}
@@ -187,27 +187,27 @@ export default function LegalInfoPage() {
           </div>
 
           {/* Card 5: Email */}
-          <div className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white transition-all flex flex-col justify-between group">
+          <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white transition-all flex flex-col justify-between group">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-600 flex items-center justify-center shrink-0">
                 <Mail size={20} />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-neutral-400 block mb-1">
                   Email
                 </span>
                 <a
                   href={`mailto:${legalDetails.email}`}
-                  className="font-bold text-indigo-600 hover:underline text-base leading-none"
+                  className="font-bold text-brand-600 hover:underline text-base leading-none"
                 >
                   {legalDetails.email}
                 </a>
               </div>
             </div>
-            <div className="flex justify-end mt-4 pt-3 border-t border-slate-100">
+            <div className="flex justify-end mt-4 pt-3 border-t border-neutral-100">
               <button
                 onClick={() => copyToClipboard(legalDetails.email, "email")}
-                className="text-xs font-semibold text-slate-400 hover:text-indigo-600 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs font-semibold text-neutral-400 hover:text-brand-600 flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedField === "email" ? (
                   <>
@@ -216,7 +216,7 @@ export default function LegalInfoPage() {
                   </>
                 ) : (
                   <>
-                    <Copy size={13} className="group-hover:scale-105 transition-transform" />
+                    <Copy size={13} className="transition-transform" />
                     <span>{isRu ? "Копировать" : "Copy"}</span>
                   </>
                 )}
@@ -225,27 +225,27 @@ export default function LegalInfoPage() {
           </div>
 
           {/* Card 6: Phone */}
-          <div className="p-5 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white transition-all flex flex-col justify-between group">
+          <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white transition-all flex flex-col justify-between group">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-600 flex items-center justify-center shrink-0">
                 <Phone size={20} />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <span className="text-xs font-bold text-neutral-400 block mb-1">
                   {isRu ? "Телефон" : "Phone"}
                 </span>
                 <a
                   href={`tel:${legalDetails.phone.replace(/[^+\d]/g, "")}`}
-                  className="font-bold text-indigo-600 hover:underline text-base leading-none"
+                  className="font-bold text-brand-600 hover:underline text-base leading-none"
                 >
                   {legalDetails.phone}
                 </a>
               </div>
             </div>
-            <div className="flex justify-end mt-4 pt-3 border-t border-slate-100">
+            <div className="flex justify-end mt-4 pt-3 border-t border-neutral-100">
               <button
                 onClick={() => copyToClipboard(legalDetails.phone, "phone")}
-                className="text-xs font-semibold text-slate-400 hover:text-indigo-600 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs font-semibold text-neutral-400 hover:text-brand-600 flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copiedField === "phone" ? (
                   <>
@@ -254,7 +254,7 @@ export default function LegalInfoPage() {
                   </>
                 ) : (
                   <>
-                    <Copy size={13} className="group-hover:scale-105 transition-transform" />
+                    <Copy size={13} className="transition-transform" />
                     <span>{isRu ? "Копировать" : "Copy"}</span>
                   </>
                 )}
@@ -264,8 +264,8 @@ export default function LegalInfoPage() {
         </div>
 
         {/* Legal Disclaimers / Terms overview */}
-        <div className="mt-8 p-5 rounded-xl border border-dashed border-slate-200 text-sm text-slate-500 leading-relaxed bg-slate-50/30">
-          <h3 className="font-bold text-slate-700 mb-2">
+        <div className="mt-8 p-5 rounded-xl border border-dashed border-neutral-200 text-sm text-neutral-500 leading-relaxed bg-neutral-50/30">
+          <h3 className="font-bold text-neutral-700 mb-2">
             {isRu ? "Обратите внимание" : "Important Note"}
           </h3>
           <p className="mb-2">

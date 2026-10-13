@@ -54,16 +54,16 @@ export default function SpamDashboardPage() {
     <SubscriptionGuard>
       <>
         <div className="pt-24 px-4 pb-8 md:p-8">
-          <h1 className="text-3xl font-black tracking-tight text-slate-900 mb-2">
+          <h1 className="text-3xl font-bold tracking-tight text-neutral-900 mb-2">
             {t("spam.title")}
           </h1>
-          <p className="text-sm text-slate-500 font-semibold leading-relaxed mb-8">
+          <p className="text-sm text-neutral-500 font-semibold leading-relaxed mb-8">
             {t("spam.about")}
           </p>
 
           {loadingStats && stats.total_rules === 0 ? (
             <div className="flex justify-center items-center py-12">
-              <Loader2 size={36} className="animate-spin text-indigo-600" />
+              <Loader2 size={36} className="animate-spin text-brand-600" />
             </div>
           ) : (
             <>
@@ -71,14 +71,14 @@ export default function SpamDashboardPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
                 <Card>
                   <CardContent className="flex items-center p-6">
-                    <div className="p-3 bg-indigo-50 rounded-xl text-indigo-600 mr-4">
+                    <div className="p-3 bg-brand-50 rounded-xl text-brand-600 mr-4">
                       <Megaphone size={24} />
                     </div>
                     <div>
-                      <p className="text-sm text-slate-500 font-semibold">
+                      <p className="text-sm text-neutral-500 font-semibold">
                         {t("spam.activeRules")}
                       </p>
-                      <p className="text-2xl font-black text-slate-900">
+                      <p className="text-2xl font-bold text-neutral-900">
                         {loadingStats
                           ? "..."
                           : `${stats.active_rules} / ${stats.total_rules}`}
@@ -93,10 +93,10 @@ export default function SpamDashboardPage() {
                       <CheckCircle size={24} />
                     </div>
                     <div>
-                      <p className="text-sm text-slate-500 font-semibold">
+                      <p className="text-sm text-neutral-500 font-semibold">
                         {t("spam.totalSent")}
                       </p>
-                      <p className="text-2xl font-black text-slate-900">
+                      <p className="text-2xl font-bold text-neutral-900">
                         {loadingStats ? "..." : stats.total_sent}
                       </p>
                     </div>
@@ -109,10 +109,10 @@ export default function SpamDashboardPage() {
                       <CheckCircle size={24} />
                     </div>
                     <div>
-                      <p className="text-sm text-slate-500 font-semibold">
+                      <p className="text-sm text-neutral-500 font-semibold">
                         {t("spam.sentLast24h")}
                       </p>
-                      <p className="text-2xl font-black text-slate-900">
+                      <p className="text-2xl font-bold text-neutral-900">
                         {loadingStats ? "..." : stats.sent_last_24h}
                       </p>
                     </div>
@@ -127,7 +127,7 @@ export default function SpamDashboardPage() {
                 </CardHeader>
                 <CardContent>
                   {lastSent.length === 0 ? (
-                    <div className="text-center py-8 text-slate-500">
+                    <div className="text-center py-8 text-neutral-500">
                       {t("spam.noSentMessages")}
                     </div>
                   ) : (
@@ -135,28 +135,28 @@ export default function SpamDashboardPage() {
                       {lastSent.map((msg) => (
                         <div
                           key={msg.id}
-                          className="flex items-start pb-4 border-b border-slate-100 last:border-0 last:pb-0"
+                          className="flex items-start pb-4 border-b border-neutral-100 last:border-0 last:pb-0"
                         >
-                          <div className="w-2.5 h-2.5 mt-2 rounded-full mr-3 shrink-0 bg-emerald-500 shadow-sm shadow-emerald-200" />
+                          <div className="w-2.5 h-2.5 mt-2 rounded-full mr-3 shrink-0 bg-emerald-500 shadow-sm" />
                           <div className="flex-1 min-w-0">
                             <div className="flex justify-between items-start">
-                              <p className="font-bold text-slate-800 text-sm flex items-center gap-1">
+                              <p className="font-bold text-neutral-800 text-sm flex items-center gap-1">
                                 <span>{t("spam.chatId")}:</span>{" "}
                                 <a
                                   href={`https://seller.wildberries.ru/chat-with-clients?chatId=${msg.chat_id.replace(/^1:/, "")}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   title={msg.chat_id}
-                                  className="font-mono text-xs text-indigo-600 bg-indigo-50 hover:bg-indigo-100 hover:text-indigo-700 px-1.5 py-0.5 rounded font-bold transition-colors hover:underline inline-block"
+                                  className="font-mono text-xs text-brand-600 bg-brand-50 hover:bg-brand-100 hover:text-brand-700 px-1.5 py-0.5 rounded font-bold transition-colors hover:underline inline-block"
                                 >
                                   {msg.chat_id.replace(/^1:/, "")}
                                 </a>
                               </p>
-                              <span className="text-xs text-slate-400 shrink-0 ml-4 font-semibold">
+                              <span className="text-xs text-neutral-400 shrink-0 ml-4 font-semibold">
                                 {formatDateTime(msg.sent_at)}
                               </span>
                             </div>
-                            <p className="text-sm text-slate-600 mt-2 font-medium bg-slate-50 border border-slate-100/60 p-3.5 rounded-2xl italic leading-relaxed">
+                            <p className="text-sm text-neutral-600 mt-2 font-medium bg-neutral-50 border border-neutral-100/60 p-3.5 rounded-2xl italic leading-relaxed">
                               &ldquo;{msg.text}&rdquo;
                             </p>
                           </div>

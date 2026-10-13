@@ -2,8 +2,11 @@
 
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Input, Field } from "@/components/ui/Input";
+import { AuthLayout, FormError } from "@/components/ui/AuthLayout";
+import { Skeleton } from "@/components/ui/States";
 import Link from "next/link";
 import { useTranslation } from "@/hooks/useTranslation";
 
@@ -61,79 +64,47 @@ function ResetPasswordContent() {
   };
 
   if (!token) {
+    return <FormError>{t("auth.resetFailed")}</FormError>;
+  }
+
+  if (success) {
     return (
-      <div className="space-y-4 text-center">
-        <p className="text-red-500 text-sm font-medium">
-          {t("auth.resetFailed")}
-        </p>
-        <div className="pt-2">
-          <Link
-            href="/login"
-            className="text-purple-600 hover:underline text-sm font-medium"
-          >
-            {t("auth.backToLogin")}
-          </Link>
-        </div>
+      <div className="flex items-start gap-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
+        <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
+        <p>{t("auth.passwordResetSuccess")}</p>
       </div>
     );
   }
 
   return (
-    <>
-      {success ? (
-        <div className="space-y-4 text-center">
-          <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 bg-green-900/30 text-green-600 text-green-400 text-xl font-bold">
-            ✓
-          </div>
-          <p className="text-gray-600 text-gray-300 text-sm">
-            {t("auth.passwordResetSuccess")}
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/login"
-              className="text-purple-600 hover:underline text-sm font-medium"
-            >
-              {t("auth.backToLogin")}
-            </Link>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("auth.newPassword")}
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 bg-white border border-gray-300 border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
-              placeholder="••••••••"
-              required
-              disabled={loading}
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("auth.confirmPassword")}
-            </label>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-4 py-2 bg-white border border-gray-300 border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
-              placeholder="••••••••"
-              required
-              disabled={loading}
-            />
-          </div>
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "..." : t("auth.resetPassword")}
-          </Button>
-          {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-        </form>
-      )}
-    </>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <Field label={t("auth.newPassword")} htmlFor="new-password">
+        <Input
+          id="new-password"
+          type="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          disabled={loading}
+        />
+      </Field>
+      <Field label={t("auth.confirmPassword")} htmlFor="confirm-password">
+        <Input
+          id="confirm-password"
+          type="password"
+          autoComplete="new-password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          required
+          disabled={loading}
+        />
+      </Field>
+      <FormError>{error}</FormError>
+      <Button type="submit" className="w-full" loading={loading}>
+        {t("auth.resetPassword")}
+      </Button>
+    </form>
   );
 }
 
@@ -141,25 +112,17 @@ export default function ResetPasswordPage() {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-gray-50 bg-gray-950 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl">
-            {t("auth.resetPassword")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Suspense
-            fallback={
-              <div className="flex items-center justify-center py-8">
-                Loading...
-              </div>
-            }
-          >
-            <ResetPasswordContent />
-          </Suspense>
-        </CardContent>
-      </Card>
-    </div>
+    <AuthLayout
+      title={t("auth.resetPassword")}
+      footer={
+        <Link href="/login" className="font-medium text-brand-600 hover:underline">
+          {t("auth.backToLogin")}
+        </Link>
+      }
+    >
+      <Suspense fallback={<Skeleton className="h-40" />}>
+        <ResetPasswordContent />
+      </Suspense>
+    </AuthLayout>
   );
 }

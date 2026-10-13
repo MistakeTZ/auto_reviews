@@ -20,8 +20,8 @@ export default function AppFooter({
   const isDark = variant === "dark";
 
   const footerBaseClass = isDark
-    ? "py-8 px-6 bg-gradient-to-b from-slate-900/95 to-slate-900 border-t border-slate-800 text-slate-400"
-    : "px-4 md:px-8 py-6 border-t border-slate-200 bg-white/70 text-slate-500";
+    ? "py-8 px-6 bg-neutral-900 border-t border-neutral-800 text-neutral-400"
+    : "px-4 md:px-8 py-6 border-t border-neutral-200 bg-white/70 text-neutral-500";
 
   const containerClass = isDark
     ? "max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm"
@@ -32,21 +32,21 @@ export default function AppFooter({
     : "w-8 h-8 rounded-lg bg-white flex items-center justify-center";
 
   const brandIconSize = compactBrand ? 12 : 16;
-  const brandIconColorClass = compactBrand ? "text-white" : "text-slate-900";
+  const brandIconColorClass = compactBrand ? "text-white" : "text-neutral-900";
 
   const brandTextClass = isDark
     ? "font-bold text-white tracking-tight"
-    : "font-bold text-slate-900 tracking-tight";
+    : "font-bold text-neutral-900 tracking-tight";
 
   const linksClass = isDark
-    ? "flex flex-wrap justify-center gap-6 text-xs font-semibold text-slate-400 max-w-[500px]"
+    ? "flex flex-wrap justify-center gap-6 text-xs font-semibold text-neutral-400 max-w-[500px]"
     : "flex flex-wrap justify-center gap-x-6 gap-y-2 font-semibold max-w-[500px]";
 
   const linkClass = isDark
     ? "hover:text-white transition-colors"
-    : "hover:text-slate-700 transition-colors";
+    : "hover:text-neutral-700 transition-colors";
 
-  const rightsClass = isDark ? "text-xs text-slate-500 mt-4 md:mt-0" : "font-medium mt-4 md:mt-0";
+  const rightsClass = isDark ? "text-xs text-neutral-500 mt-4 md:mt-0" : "font-medium mt-4 md:mt-0";
 
   return (
     <footer className={`${footerBaseClass} ${className}`.trim()}>

@@ -11,7 +11,7 @@ export default function AmoPolicyPage() {
   const ruContent = (
     <>
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           1. Общие положения
         </h2>
         <p className="mb-4">
@@ -37,7 +37,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           2. Реквизиты оператора
         </h2>
         <p className="mb-4">
@@ -54,7 +54,7 @@ export default function AmoPolicyPage() {
           Контактный e-mail:{" "}
           <a
             href="mailto:lebedevaekw@yandex.ru"
-            className="text-indigo-600 hover:underline"
+            className="text-brand-600 hover:underline"
           >
             lebedevaekw@yandex.ru
           </a>
@@ -62,7 +62,7 @@ export default function AmoPolicyPage() {
           Контактный телефон:{" "}
           <a
             href="tel:+79106974491"
-            className="text-indigo-600 hover:underline"
+            className="text-brand-600 hover:underline"
           >
             +7 910 697-44-91
           </a>
@@ -70,7 +70,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           3. Категории обрабатываемых и хранящихся данных
         </h2>
         <p className="mb-2">
@@ -108,7 +108,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           4. Цели обработки данных
         </h2>
         <p className="mb-2">
@@ -140,7 +140,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           5. Безопасность и шифрование данных
         </h2>
         <p className="mb-4">
@@ -158,7 +158,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           6. Передача третьим лицам
         </h2>
         <p className="mb-4">
@@ -172,7 +172,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           7. Удаление данных и отзыв согласия
         </h2>
         <p className="mb-4">
@@ -194,7 +194,7 @@ export default function AmoPolicyPage() {
             данных по электронной почте:{" "}
             <a
               href="mailto:lebedevaekw@yandex.ru"
-              className="text-indigo-600 hover:underline"
+              className="text-brand-600 hover:underline"
             >
               lebedevaekw@yandex.ru
             </a>
@@ -205,7 +205,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           8. Изменения в Политике конфиденциальности
         </h2>
         <p className="mb-4">
@@ -221,7 +221,7 @@ export default function AmoPolicyPage() {
   const enContent = (
     <>
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           1. General Provisions
         </h2>
         <p className="mb-4">
@@ -247,7 +247,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           2. Operator Details
         </h2>
         <p className="mb-4">
@@ -264,7 +264,7 @@ export default function AmoPolicyPage() {
           Contact Email:{" "}
           <a
             href="mailto:lebedevaekw@yandex.ru"
-            className="text-indigo-600 hover:underline"
+            className="text-brand-600 hover:underline"
           >
             lebedevaekw@yandex.ru
           </a>
@@ -272,7 +272,7 @@ export default function AmoPolicyPage() {
           Contact Phone:{" "}
           <a
             href="tel:+79106974491"
-            className="text-indigo-600 hover:underline"
+            className="text-brand-600 hover:underline"
           >
             +7 910 697-44-91
           </a>
@@ -280,7 +280,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           3. Categories of Processed and Stored Data
         </h2>
         <p className="mb-2">
@@ -316,7 +316,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           4. Purposes of Data Processing
         </h2>
         <p className="mb-2">
@@ -346,7 +346,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           5. Data Security and Encryption
         </h2>
         <p className="mb-4">
@@ -364,7 +364,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           6. Third-Party Disclosures
         </h2>
         <p className="mb-4">
@@ -378,7 +378,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           7. Data Deletion and Revoking Consent
         </h2>
         <p className="mb-4">
@@ -397,7 +397,7 @@ export default function AmoPolicyPage() {
             database cleanup by email:{" "}
             <a
               href="mailto:lebedevaekw@yandex.ru"
-              className="text-indigo-600 hover:underline"
+              className="text-brand-600 hover:underline"
             >
               lebedevaekw@yandex.ru
             </a>
@@ -408,7 +408,7 @@ export default function AmoPolicyPage() {
       </section>
 
       <section>
-        <h2 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+        <h2 className="text-xl font-bold text-neutral-800 mt-6 mb-3">
           8. Changes to the Privacy Policy
         </h2>
         <p className="mb-4">

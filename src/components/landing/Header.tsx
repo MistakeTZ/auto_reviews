@@ -22,22 +22,23 @@ export default function Header({
 
   return (
     <header
-      className={`site-header ${scrolled ? "scrolled" : ""} sticky top-0 z-[1000] w-full bg-white/95 backdrop-blur-xl`}
+      className={`site-header ${scrolled ? "scrolled" : ""} sticky top-0 z-[1000] w-full bg-white`}
     >
       <div className="header-container mx-auto flex max-w-[1200px] items-center justify-between gap-5 px-4 py-5 lg:px-8">
         <div className="flex items-center gap-2">
-          <div className="hidden min-[400px]:flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 shadow-lg shadow-indigo-500/30">
+          <div className="hidden min-[400px]:flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 shadow-lg">
             <MessageCircle size={20} className="text-white" />
           </div>
-          <h1 className="bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-xl font-black tracking-tight text-transparent">
+          <span className="text-xl font-bold tracking-tight text-neutral-900">
             {t("landing.brandName")}
-          </h1>
+          </span>
         </div>
 
         <div className="header-cta flex items-center justify-end gap-4">
           <button
             onClick={toggleLanguage}
-            className="flex items-center justify-center rounded-xl p-1.5 transition-colors hover:bg-slate-100 cursor-pointer"
+            className="flex items-center justify-center rounded-xl p-1.5 transition-colors hover:bg-neutral-100 cursor-pointer"
+            aria-label={t("landing.toggleLanguage")}
             title={t("landing.toggleLanguage")}
           >
             <FlagSwitcher />
@@ -45,7 +46,7 @@ export default function Header({
           {isAuthenticated ? (
             <Link
               href="/dashboard"
-              className="btn-get-consultation inline-flex items-center justify-center rounded-xl border-2 border-[#0A192F] bg-[#0A192F] px-6 py-3 text-[0.95rem] font-semibold text-white shadow-[0_10px_20px_rgba(10,25,47,0.12)] transition duration-200 hover:border-[#1f366c] hover:bg-[#1f366c] hover:shadow-[0_14px_26px_rgba(10,25,47,0.18)]"
+              className="btn-get-consultation inline-flex items-center justify-center rounded-xl border-2 border-brand-950 bg-brand-950 px-6 py-3 text-[0.95rem] font-semibold text-white shadow-sm transition duration-200 hover:border-brand-600 hover:bg-brand-600"
             >
               {t("common.dashboard")}
             </Link>
@@ -53,13 +54,13 @@ export default function Header({
             <>
               <Link
                 href="/login"
-                className="hidden text-sm font-semibold text-slate-600 transition-colors hover:text-indigo-600 sm:block"
+                className="hidden text-sm font-semibold text-neutral-600 transition-colors hover:text-brand-600 sm:block"
               >
                 {t("common.login")}
               </Link>
               <Link
                 href={registerHref}
-                className="btn-get-consultation inline-flex items-center justify-center rounded-xl border-2 border-[#0A192F] bg-[#0A192F] px-4 sm:px-6 py-3 text-[0.95rem] font-semibold text-white shadow-[0_10px_20px_rgba(10,25,47,0.12)] transition duration-200 hover:border-[#1f366c] hover:bg-[#1f366c] hover:shadow-[0_14px_26px_rgba(10,25,47,0.18)]"
+                className="btn-get-consultation inline-flex items-center justify-center rounded-xl border-2 border-brand-950 bg-brand-950 px-4 sm:px-6 py-3 text-[0.95rem] font-semibold text-white shadow-sm transition duration-200 hover:border-brand-600 hover:bg-brand-600"
               >
                 {t("common.signUp")}
               </Link>
