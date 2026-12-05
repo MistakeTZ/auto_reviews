@@ -23,6 +23,7 @@ from database.models import (
     SpamSentMessage,
     SpamLastFetchedEventTime,
     SpamRuleChat,
+    AbTest,
 )
 
 logger = logging.getLogger("uvicorn.error")
@@ -490,6 +491,32 @@ class SpamLastFetchedEventTimeAdmin(ModelView, model=SpamLastFetchedEventTime):
     page_size_options = [25, 50, 100, 200]
 
 
+class AbTestAdmin(ModelView, model=AbTest):
+    column_list = [
+        AbTest.id,
+        AbTest.user_id,
+        AbTest.name,
+        AbTest.nm_id,
+        AbTest.status,
+        AbTest.current_variant,
+        AbTest.photo_in_card,
+        AbTest.pending_photo,
+        AbTest.start_at,
+        AbTest.ends_at,
+        AbTest.error,
+    ]
+    column_sortable_list = [AbTest.id, AbTest.user_id, AbTest.status, AbTest.start_at]
+    column_searchable_list = [AbTest.name]
+    column_default_sort = (AbTest.id, True)
+    # The runner owns the state of a test; edit through the reSpam UI instead.
+    can_create = False
+    can_edit = False
+    name = "A/B Test"
+    name_plural = "A/B Tests"
+    page_size = 50
+    page_size_options = [25, 50, 100, 200]
+
+
 def setup_admin(app):
     secret = os.getenv("SQLADMIN_SECRET_KEY", "change-me-sqladmin-secret")
     authentication_backend = AdminAuth(secret_key=secret)
@@ -515,5 +542,6 @@ def setup_admin(app):
     admin.add_view(SpamRuleTemplateAdmin)
     admin.add_view(SpamSentMessageAdmin)
     admin.add_view(SpamLastFetchedEventTimeAdmin)
+    admin.add_view(AbTestAdmin)
 
     return admin

@@ -30,6 +30,7 @@ from routers import (
     payments,
     questions,
     chats,
+    ab_tests,
 )
 
 logger = logging.getLogger(__name__)
@@ -130,6 +131,7 @@ app.include_router(questions.router, prefix="/api/questions", tags=["questions"]
 app.include_router(payments.router, prefix="/api/payments", tags=["payments"])
 app.include_router(landing.router, prefix="/api/landing", tags=["landing"])
 app.include_router(chats.router, prefix="/api/chats", tags=["chats"])
+app.include_router(ab_tests.router, prefix="/api/ab-tests", tags=["ab-tests"])
 
 setup_admin(app)
 

@@ -14,6 +14,7 @@ from processor.services.spam.spam_service import SpamService
 from processor.services.spam.event_service import ChatEventService
 from processor.services.subscriptions.subscription_service import SubscriptionService
 from processor.services.products.sync_service import ProductSyncService
+from processor.services.ab_tests.ab_service import AbTestService
 from processor.controllers.registry import ControllerRegistry
 
 logger = logging.getLogger("controller_runner")
@@ -26,6 +27,7 @@ class ControllerRunner:
         self.wb_chat_client = WBChatClient()
         self.spam_service = SpamService(self.wb_chat_client)
         self.event_service = ChatEventService(self.wb_chat_client)
+        self.ab_test_service = AbTestService()
 
     def _run_migrations(self):
         Base.metadata.create_all(bind=engine)
@@ -96,6 +98,12 @@ class ControllerRunner:
                 elif now.hour >= controll_hour and not once_in_a_day:
                     once_in_a_day = True
                     run_this_cycle = True
+
+                # 0. А/Б-тесты главного фото: смена фото и сбор статистики
+                try:
+                    await self.ab_test_service.process(SessionLocal, now_utc)
+                except Exception as e:
+                    logger.exception("A/B tests worker failed: %s", e)
 
                 with SessionLocal() as db:
                     users = (

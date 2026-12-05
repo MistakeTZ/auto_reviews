@@ -1,8 +1,11 @@
 import uuid
 from sqlalchemy import (
+    JSON,
     Column,
+    Float,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     Boolean,
@@ -10,7 +13,7 @@ from sqlalchemy import (
     func,
     BigInteger,
 )
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import deferred, relationship
 from database.database import Base
 
 
@@ -315,3 +318,111 @@ class SpamLastFetchedEventTime(Base):
     last_event_time_ms = Column(BigInteger, nullable=False)
 
     owner = relationship("User")
+
+
+# --- reSpam A/B tests of the main product photo ---------------------------------
+#
+# A test rotates photo A (the card's main photo) and photo B in slot #1 of the
+# WB card every `rotation_minutes` and attributes ad statistics (views, clicks,
+# carts, orders from /adv/v3/fullstats) to whichever photo was shown. The
+# controller process is the only writer to WB: the API only records requests
+# (stop_requested, pending_photo) and the runner carries them out.
+
+
+class AbTestSettings(Base):
+    __tablename__ = "ab_test_settings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, index=True)
+    # Optional token with "Контент" + "Продвижение" access. When empty, the chat
+    # or reAnswer token is used if it has these scopes.
+    wb_api_token = Column(String, nullable=True)
+    updated_at = Column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class AbTestPhoto(Base):
+    __tablename__ = "ab_test_photos"
+
+    id = Column(Integer, primary_key=True, index=True)
+    # Public, unguessable id used in image URLs (<img> cannot send a JWT).
+    key = Column(
+        String, unique=True, index=True, nullable=False, default=lambda: uuid.uuid4().hex
+    )
+    user_id = Column(Integer, ForeignKey("users.id"), index=True)
+    mime = Column(String, nullable=True)
+    width = Column(Integer, nullable=True)
+    height = Column(Integer, nullable=True)
+    size = Column(Integer, nullable=True)
+    # For photo A taken from the card: WB CDN urls of the original and a preview.
+    source_url = Column(String, nullable=True)
+    thumb_url = Column(String, nullable=True)
+    data = deferred(Column(LargeBinary, nullable=True))
+    thumb = deferred(Column(LargeBinary, nullable=True))
+    thumb_mime = Column(String, nullable=True)  # set when `thumb` is stored
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class AbTest(Base):
+    __tablename__ = "ab_tests"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), index=True, nullable=False)
+    name = Column(String, nullable=False)
+    nm_id = Column(BigInteger, index=True, nullable=False)
+    vendor_code = Column(String, nullable=True)
+    product_name = Column(String, nullable=True)
+    note = Column(Text, nullable=True)
+
+    # scheduled | running | finished | stopped | error
+    status = Column(String, default="scheduled", index=True, nullable=False)
+    archived = Column(Boolean, default=False, nullable=False)
+    error = Column(Text, nullable=True)
+
+    duration_days = Column(Integer, default=7, nullable=False)
+    max_views = Column(Integer, default=0, nullable=False)  # per photo, 0 = off
+    rotation_minutes = Column(Integer, default=30, nullable=False)
+    apply_winner = Column(Boolean, default=True, nullable=False)
+
+    # Photo A is the card's main photo; its bytes are saved when the test starts.
+    photo_a_id = Column(Integer, ForeignKey("ab_test_photos.id"), nullable=True)
+    photo_b_id = Column(Integer, ForeignKey("ab_test_photos.id"), nullable=False)
+
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    start_at = Column(DateTime(timezone=True), nullable=False)
+    started_at = Column(DateTime(timezone=True), nullable=True)
+    ends_at = Column(DateTime(timezone=True), nullable=True)
+    finished_at = Column(DateTime(timezone=True), nullable=True)
+
+    # Runner state
+    current_variant = Column(String, nullable=True)  # photo shown while running
+    photo_in_card = Column(String, nullable=True)  # last photo we put into the card
+    pending_photo = Column(String, nullable=True)  # photo to put into the card
+    photo_error = Column(Text, nullable=True)  # last failure putting pending_photo
+    stop_requested = Column(Boolean, default=False, nullable=False)
+    next_switch_at = Column(DateTime(timezone=True), nullable=True, index=True)
+    last_switch_at = Column(DateTime(timezone=True), nullable=True)
+    active_campaign_ids = Column(String, nullable=True)  # resolved at start
+    stats_snapshot = Column(JSON, nullable=True)  # last seen totals per MSK date
+    totals = Column(JSON, nullable=True)  # {"a": {...}, "b": {...}}
+    failures = Column(Integer, default=0, nullable=False)
+
+    owner = relationship("User")
+    photo_a = relationship("AbTestPhoto", foreign_keys=[photo_a_id])
+    photo_b = relationship("AbTestPhoto", foreign_keys=[photo_b_id])
+
+
+class AbTestCycle(Base):
+    __tablename__ = "ab_test_cycles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    test_id = Column(Integer, ForeignKey("ab_tests.id", ondelete="CASCADE"), index=True)
+    variant = Column(String, nullable=False)
+    started_at = Column(DateTime(timezone=True), nullable=True)
+    ended_at = Column(DateTime(timezone=True), nullable=True)
+    views = Column(Integer, default=0, nullable=False)
+    clicks = Column(Integer, default=0, nullable=False)
+    atbs = Column(Integer, default=0, nullable=False)
+    orders = Column(Integer, default=0, nullable=False)
+    spend = Column(Float, default=0, nullable=False)

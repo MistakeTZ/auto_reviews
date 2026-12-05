@@ -26,7 +26,9 @@ export function middleware(request: NextRequest) {
       pathname === "/dashboard" ||
       pathname === "/rules" ||
       pathname === "/settings" ||
-      pathname === "/tariffs"
+      pathname === "/tariffs" ||
+      pathname === "/ab-tests" ||
+      pathname.startsWith("/ab-tests/")
     ) {
       url.pathname = `/spam${pathname === "/" ? "" : pathname}`;
       return NextResponse.rewrite(url);

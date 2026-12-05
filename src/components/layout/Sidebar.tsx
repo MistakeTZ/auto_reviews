@@ -15,6 +15,7 @@ import {
   Gift,
   Megaphone,
   CreditCard,
+  FlaskConical,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -118,7 +119,7 @@ export default function Sidebar() {
   const mode = isSpamMode ? "respam" : "reanswer";
 
   const linkClass = (path: string, activeSpam: boolean) => {
-    const isActive = pathname === path;
+    const isActive = pathname === path || pathname.startsWith(`${path}/`);
     return `flex items-center space-x-3 px-3 py-2.5 rounded-xl transition-all duration-200 font-medium ${
       isActive
         ? activeSpam
@@ -146,6 +147,11 @@ export default function Sidebar() {
             href: `${prefix}/rules`,
             label: t("spam.rulesTab"),
             icon: Megaphone,
+          },
+          {
+            href: `${prefix}/ab-tests`,
+            label: t("spam.abTestsTab"),
+            icon: FlaskConical,
           },
           {
             href: `${prefix}/settings`,
