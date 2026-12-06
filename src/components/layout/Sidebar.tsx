@@ -14,7 +14,6 @@ import {
   X,
   Gift,
   Megaphone,
-  CreditCard,
   FlaskConical,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
@@ -157,11 +156,6 @@ export default function Sidebar() {
             href: `${prefix}/settings`,
             label: t("spam.settingsTab"),
             icon: Settings,
-          },
-          {
-            href: `${prefix}/tariffs`,
-            label: t("spam.referralsTab"),
-            icon: CreditCard,
           },
         ]
       : [
