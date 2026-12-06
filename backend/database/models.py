@@ -403,7 +403,10 @@ class AbTest(Base):
     stop_requested = Column(Boolean, default=False, nullable=False)
     next_switch_at = Column(DateTime(timezone=True), nullable=True, index=True)
     last_switch_at = Column(DateTime(timezone=True), nullable=True)
-    active_campaign_ids = Column(String, nullable=True)  # resolved at start
+    active_campaign_ids = Column(String, nullable=True)  # campaigns counted now
+    # Campaigns the seller picked: [{"id": 123, "name": "..."}]; null counts
+    # every campaign with the product at the start.
+    campaigns = Column(JSON, nullable=True)
     stats_snapshot = Column(JSON, nullable=True)  # last seen totals per MSK date
     totals = Column(JSON, nullable=True)  # {"a": {...}, "b": {...}}
     failures = Column(Integer, default=0, nullable=False)

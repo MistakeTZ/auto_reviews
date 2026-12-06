@@ -14,6 +14,7 @@ import { toast } from "@/components/ui/Feedback";
 import SubscriptionGuard from "@/components/layout/SubscriptionGuard";
 import { abFetch, errorText, useAbBase } from "../_lib/api";
 import { durationValid, emptyDraft, startIso, type Draft } from "../_lib/draft";
+import { pickedCampaigns, toPayload, type Selection } from "../_lib/campaigns";
 import type { PreparedPhoto } from "../_lib/image";
 import type { AbAccess, AbTestDetails, ProductCard, ProductDetails } from "../_lib/types";
 import { AccessCard } from "../_components/AccessCard";
@@ -36,6 +37,7 @@ function NewAbTest() {
   const [detailsLoading, setDetailsLoading] = useState(false);
   const [photo, setPhoto] = useState<PreparedPhoto | null>(null);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
+  const [campaigns, setCampaigns] = useState<Selection>(null);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const detailsRequest = useRef(0);
@@ -51,6 +53,7 @@ function NewAbTest() {
         if (request !== detailsRequest.current) return;
         setDetails(data);
         setProduct(data.card);
+        setCampaigns(null);
       } catch (e) {
         if (request === detailsRequest.current) toast.error(errorText(e, t));
       } finally {
@@ -63,6 +66,7 @@ function NewAbTest() {
   const selectProduct = (card: ProductCard | null) => {
     setProduct(card);
     setDetails(null);
+    setCampaigns(null);
     setFormError("");
     if (card) loadDetails(card.nm_id);
     else detailsRequest.current++;
@@ -93,6 +97,7 @@ function NewAbTest() {
     !product ? t("abTests.needProduct") : null,
     details?.blocked ?? null,
     product && !product.photo ? t("abTests.productNoPhoto") : null,
+    campaigns !== null && campaigns.length === 0 ? t("abTests.campaignsPickNone") : null,
     !photo ? t("abTests.needPhoto") : null,
   ].filter((x): x is string => !!x);
 
@@ -122,6 +127,8 @@ function NewAbTest() {
     form.set("start_at", start);
     form.set("photo_b", photo.upload, photo.uploadName);
     if (photo.thumb) form.set("photo_b_thumb", photo.thumb, "thumb.jpg");
+    // Nothing sent = every campaign with the product at the start.
+    if (campaigns !== null && details) form.set("campaigns", JSON.stringify(toPayload(campaigns, details.campaigns)));
 
     setSubmitting(true);
     try {
@@ -134,7 +141,7 @@ function NewAbTest() {
     }
   };
 
-  const hasActiveCampaign = !!details?.campaigns.some((c) => c.active);
+  const hasActiveCampaign = !!details && pickedCampaigns(campaigns, details.campaigns).some((c) => c.active);
   const checklist = [
     { text: t("abTests.check1"), ok: true },
     { text: t("abTests.check2"), ok: !details || details.campaigns_error ? true : hasActiveCampaign },
@@ -175,7 +182,14 @@ function NewAbTest() {
               <p className="text-sm font-medium text-neutral-800">{t("abTests.productLabel")}</p>
               <ProductPicker jwt={jwtToken} t={t} selected={product} onSelect={selectProduct} disabled={!!access && !access.ready} />
               {details?.blocked && <p className="text-sm text-red-600">{details.blocked}</p>}
-              <CampaignsInfo details={details} loading={detailsLoading} t={t} />
+              <CampaignsInfo
+                campaigns={details?.campaigns ?? null}
+                error={details?.campaigns_error ?? null}
+                loading={detailsLoading}
+                selection={campaigns}
+                onChange={setCampaigns}
+                t={t}
+              />
             </div>
             <TestSettingsFields draft={draft} onChange={patch} t={t} />
           </CardContent>

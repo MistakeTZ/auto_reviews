@@ -21,6 +21,7 @@ from bot import (
 )
 from database.database import engine
 from database.models import Base
+from processor.services.ab_tests.ab_service import ensure_schema as ensure_ab_schema
 from routers import (
     auth,
     rules,
@@ -63,6 +64,7 @@ def run_migrations():
 run_migrations()
 
 Base.metadata.create_all(bind=engine)
+ensure_ab_schema(engine)
 
 
 class XForwardedProtoMiddleware:

@@ -17,7 +17,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, List, Optional
 
-from sqlalchemy import and_, or_
+from sqlalchemy import and_, inspect, or_
 from sqlalchemy.orm import Session, undefer
 
 from database.models import AbTest, AbTestCycle, AbTestPhoto, User
@@ -44,9 +44,42 @@ NO_CAMPAIGNS = (
     "Нет активных рекламных кампаний с этим товаром. Показы и переходы считаются "
     "по рекламе: запустите кампанию и перезапустите тест."
 )
+NO_SELECTED_CAMPAIGNS = (
+    "Выбранных рекламных кампаний больше нет у этого товара. "
+    "Выберите другие кампании в настройках теста и запустите его снова."
+)
+NO_ACTIVE_SELECTED = (
+    "Ни одна из выбранных рекламных кампаний не запущена. Показы и переходы считаются "
+    "по рекламе: запустите кампанию или выберите другую и перезапустите тест."
+)
 NO_SUBSCRIPTION = "Подписка reSpam закончилась, тест остановлен."
 
 VARIANT_LABEL = {"a": "А", "b": "Б"}
+
+
+def ensure_schema(engine) -> None:
+    """Add columns that appeared after the A/B tables first shipped (create_all never alters)."""
+    try:
+        columns = {column["name"] for column in inspect(engine).get_columns("ab_tests")}
+        if "campaigns" not in columns:
+            with engine.begin() as conn:
+                conn.exec_driver_sql("ALTER TABLE ab_tests ADD COLUMN campaigns JSON")
+            logger.info("[ab] added ab_tests.campaigns")
+    except Exception:
+        logger.exception("[ab] schema update failed")
+
+
+def selected_campaign_ids(test: AbTest) -> Optional[List[int]]:
+    """Campaigns the seller picked for the test, or None for every campaign with the product."""
+    if not isinstance(test.campaigns, list):
+        return None
+    ids = []
+    for item in test.campaigns:
+        try:
+            ids.append(int(item["id"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return ids
 
 
 def _ids(value: Optional[str]) -> List[int]:
@@ -128,7 +161,9 @@ class AbTestService:
             stats: Optional[Dict] = None
             stats_error: Optional[WBApiError] = None
             if running and token:
-                campaign_ids = sorted({cid for t in running for cid in _ids(t.active_campaign_ids)})
+                campaign_ids = sorted(
+                    {cid for t in running for cid in _ids(t.active_campaign_ids) + (selected_campaign_ids(t) or [])}
+                )
                 if campaign_ids:
                     try:
                         stats = await self._fetch_stats(wb, token, campaign_ids, now)
@@ -193,9 +228,15 @@ class AbTestService:
         uploading = False
         try:
             campaigns = await wb.campaigns_for_nm(int(test.nm_id))
-            campaign_ids = [c["id"] for c in campaigns if c["status"] == ACTIVE_CAMPAIGN]
-            if not campaign_ids:
-                return self._fail(test, now, NO_CAMPAIGNS)
+            selected = selected_campaign_ids(test)
+            if selected is not None:
+                campaigns = [c for c in campaigns if c["id"] in selected]
+                if not campaigns:
+                    return self._fail(test, now, NO_SELECTED_CAMPAIGNS)
+            # Paused campaigns are counted too: they add nothing until resumed.
+            if not any(c["status"] == ACTIVE_CAMPAIGN for c in campaigns):
+                return self._fail(test, now, NO_CAMPAIGNS if selected is None else NO_ACTIVE_SELECTED)
+            campaign_ids = [c["id"] for c in campaigns]
 
             photo_a = self._load_photo(db, test.photo_a_id)
             if photo_a is None or photo_a.data is None:
@@ -231,7 +272,7 @@ class AbTestService:
         test.last_switch_at = now
         test.next_switch_at = self._next_switch(now, test.rotation_minutes)
         test.active_campaign_ids = ",".join(map(str, campaign_ids))
-        test.stats_snapshot = baseline.get(int(test.nm_id), {})
+        test.stats_snapshot = ab_stats.combine_campaigns(baseline, campaign_ids, int(test.nm_id))
         test.totals = {"a": ab_stats.empty_totals(), "b": ab_stats.empty_totals()}
         test.failures = 0
         test.error = None
@@ -265,7 +306,11 @@ class AbTestService:
         totals = ab_stats.normalize_pair(test.totals)
         if stats is not None:
             variant = test.current_variant or "b"
-            delta, snapshot = ab_stats.snapshot_delta(test.stats_snapshot, stats.get(int(test.nm_id), {}))
+            nm_id = int(test.nm_id)
+            counted = _ids(test.active_campaign_ids)
+            delta, snapshot = ab_stats.snapshot_delta(
+                test.stats_snapshot, ab_stats.combine_campaigns(stats, counted, nm_id)
+            )
             started = normalize_dt(test.last_switch_at) or now
             totals[variant] = ab_stats.add_cycle(totals[variant], delta, (now - started).total_seconds())
             db.add(
@@ -283,6 +328,14 @@ class AbTestService:
             )
             test.totals = totals
             test.stats_snapshot = snapshot
+            selected = selected_campaign_ids(test)
+            if selected and set(selected) != set(counted):
+                # The seller changed campaigns: count only the new ones from now on.
+                test.active_campaign_ids = ",".join(map(str, sorted(set(selected))))
+                _, test.stats_snapshot = ab_stats.snapshot_delta(
+                    None, ab_stats.combine_campaigns(stats, selected, nm_id)
+                )
+                logger.info("[ab] test %s now counts campaigns %s", test.id, test.active_campaign_ids)
             test.last_switch_at = now
             test.failures = 0
         elif ending is None:
@@ -454,7 +507,7 @@ class AbTestService:
                 await asyncio.sleep(wait)
         try:
             today = now.astimezone(MSK).date()
-            return await wb.nm_stats_by_date(campaign_ids, today - timedelta(days=STATS_DAYS_BACK), today)
+            return await wb.campaign_stats_by_date(campaign_ids, today - timedelta(days=STATS_DAYS_BACK), today)
         finally:
             self._last_stats_call[key] = time.monotonic()
 

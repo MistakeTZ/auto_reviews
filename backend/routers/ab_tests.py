@@ -6,10 +6,11 @@ photos in WB cards, so "stop" and "put this photo" are carried out by it
 within a minute.
 """
 
+import json
 import logging
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Dict, List, Literal, Optional, Tuple
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import RedirectResponse, Response
@@ -186,6 +187,30 @@ def _photo(photo: Optional[AbTestPhoto]) -> Optional[Dict]:
     }
 
 
+MAX_CAMPAIGNS = 100
+
+
+def _clean_campaigns(raw: Any) -> Optional[List[Dict]]:
+    """Validate the campaigns a seller picked: [{"id": 123, "name": "..."}]. None means all."""
+    if raw is None:
+        return None
+    if not isinstance(raw, list) or not raw:
+        raise HTTPException(status_code=400, detail="Выберите хотя бы одну рекламную кампанию.")
+    if len(raw) > MAX_CAMPAIGNS:
+        raise HTTPException(status_code=400, detail=f"Можно выбрать до {MAX_CAMPAIGNS} кампаний.")
+    result: Dict[int, Dict] = {}
+    for item in raw:
+        try:
+            campaign_id = int(item["id"])
+        except (KeyError, TypeError, ValueError):
+            raise HTTPException(status_code=400, detail="Кампании указаны неверно.")
+        if campaign_id <= 0:
+            raise HTTPException(status_code=400, detail="Кампании указаны неверно.")
+        name = item.get("name") if isinstance(item.get("name"), str) else ""
+        result[campaign_id] = {"id": campaign_id, "name": name.strip()[:200]}
+    return list(result.values())
+
+
 def _actions(test: AbTest, now: datetime) -> Dict[str, bool]:
     is_open = test.status in OPEN_STATUSES
     stopping = is_open and bool(test.stop_requested)
@@ -196,6 +221,7 @@ def _actions(test: AbTest, now: datetime) -> Dict[str, bool]:
         or (test.status in ("stopped", "error") and not test.pending_photo),
         "edit_schedule": test.status == "scheduled" and not starting and not stopping,
         "extend": test.status == "running" and not stopping,
+        "edit_campaigns": (is_open and not stopping) or test.status in ("stopped", "error"),
         "apply": test.status in DONE_STATUSES and bool(test.photo_in_card),
         "archive": test.status in DONE_STATUSES,
         "delete": not (test.status == "running" or starting or stopping or test.pending_photo),
@@ -226,6 +252,7 @@ def _summary(test: AbTest, now: datetime) -> Dict:
         "max_views": test.max_views,
         "rotation_minutes": test.rotation_minutes,
         "apply_winner": bool(test.apply_winner),
+        "campaigns": test.campaigns if isinstance(test.campaigns, list) else None,
         "created_at": _iso(test.created_at),
         "start_at": _iso(test.start_at),
         "started_at": _iso(test.started_at),
@@ -454,6 +481,7 @@ async def create_test(
     rotation_minutes: int = Form(30),
     apply_winner: bool = Form(True),
     start_at: str = Form(""),
+    campaigns: str = Form(""),
     photo_b: UploadFile = File(...),
     photo_b_thumb: Optional[UploadFile] = File(None),
     db: Session = Depends(database.get_db),
@@ -467,6 +495,12 @@ async def create_test(
     if not 0 <= max_views <= MAX_VIEWS:
         raise HTTPException(status_code=400, detail="Лимит показов указан неверно.")
     start = _parse_start(start_at, now)
+    picked = None
+    if campaigns.strip():
+        try:
+            picked = _clean_campaigns(json.loads(campaigns))
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Кампании указаны неверно.")
     data, mime, width, height = await _read_photo(photo_b)
     thumb, thumb_mime = await _read_thumb(photo_b_thumb)
 
@@ -526,6 +560,7 @@ async def create_test(
         photo_a_id=photo_a.id,
         photo_b_id=photo_b_row.id,
         start_at=start,
+        campaigns=picked,
     )
     db.add(test)
     db.commit()
@@ -544,6 +579,8 @@ class TestPatch(BaseModel):
     apply_winner: Optional[bool] = None
     start_at: Optional[str] = None
     duration_days: Optional[int] = None
+    # A list picks campaigns; an explicit null goes back to every campaign with the product.
+    campaigns: Optional[List[Dict[str, Any]]] = None
 
 
 @router.patch("/{test_id}")
@@ -590,6 +627,10 @@ def update_test(
         elif not actions["edit_schedule"]:
             raise HTTPException(status_code=400, detail="Длительность можно поменять, пока тест не закончился.")
         test.duration_days = days
+    if "campaigns" in body.model_fields_set:
+        if not actions["edit_campaigns"]:
+            raise HTTPException(status_code=400, detail="Кампании можно поменять, пока тест не закончился.")
+        test.campaigns = _clean_campaigns(body.campaigns)
 
     db.commit()
     return _details(db, _get_test(db, user, test_id), now)

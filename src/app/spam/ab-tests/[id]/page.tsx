@@ -215,6 +215,11 @@ export default function AbTestPage() {
           <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-neutral-100 px-5 py-3 text-xs text-neutral-500">
             <span>{test.apply_winner ? t("abTests.applyWinnerOn") : t("abTests.applyWinnerOff")}</span>
             {test.max_views > 0 && <span>{fmt(t("abTests.maxViewsInfo"), { n: formatInt(test.max_views, language) })}</span>}
+            <span>
+              {test.campaigns
+                ? fmt(t("abTests.campaignsList"), { list: test.campaigns.map((c) => c.name || `#${c.id}`).join(", ") })
+                : t("abTests.campaignsAll")}
+            </span>
           </div>
         </Card>
 

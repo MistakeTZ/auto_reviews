@@ -36,6 +36,7 @@ export type AbActions = {
   start: boolean;
   edit_schedule: boolean;
   extend: boolean;
+  edit_campaigns: boolean;
   apply: boolean;
   archive: boolean;
   delete: boolean;
@@ -68,6 +69,8 @@ export type AbTestSummary = {
   pending_photo: Variant | null;
   photo_error: string | null;
   photos: { a: AbPhoto | null; b: AbPhoto | null };
+  /** Campaigns the seller picked; null = every campaign with the product. */
+  campaigns: PickedCampaign[] | null;
   totals: { a: Totals; b: Totals };
   verdict: Verdict;
   progress: number | null;
@@ -139,7 +142,9 @@ export type ProductCard = {
   has_video: boolean;
 };
 
-export type Campaign = { id: number; name: string; status: number; active: boolean };
+export type Campaign = { id: number; name: string; status: number; active: boolean; gone?: boolean };
+
+export type PickedCampaign = { id: number; name: string };
 
 export type ProductDetails = {
   card: ProductCard;

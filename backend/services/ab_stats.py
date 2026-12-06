@@ -7,7 +7,7 @@ for "Достоверность" and the verdict shown in the list ("Побед�
 
 import math
 import struct
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 VARIANTS = ("a", "b")
 COUNT_KEYS = ("views", "clicks", "atbs", "orders", "spend")
@@ -52,6 +52,21 @@ def normalize_totals(raw: Optional[Dict]) -> Dict:
 def normalize_pair(raw: Optional[Dict]) -> Dict[str, Dict]:
     raw = raw if isinstance(raw, dict) else {}
     return {v: normalize_totals(raw.get(v)) for v in VARIANTS}
+
+
+def combine_campaigns(stats: Dict, campaign_ids: Iterable[int], nm_id: int) -> Dict:
+    """Per-date totals of one product summed over the given campaigns.
+
+    `stats` is {campaign_id: {nm_id: {"2026-12-05": {...}}}} as returned by
+    WBAbClient.campaign_stats_by_date.
+    """
+    combined: Dict[str, Dict] = {}
+    for campaign_id in set(campaign_ids):
+        for day, totals in ((stats.get(campaign_id) or {}).get(nm_id) or {}).items():
+            bucket = combined.setdefault(day, {key: 0 for key in COUNT_KEYS})
+            for key in COUNT_KEYS:
+                bucket[key] += totals.get(key) or 0
+    return combined
 
 
 def snapshot_delta(previous: Optional[Dict], current: Dict) -> Tuple[Dict, Dict]:

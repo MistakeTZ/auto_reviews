@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { Field, Input, Textarea } from "@/components/ui/Input";
@@ -8,7 +8,9 @@ import { Switch } from "@/components/ui/Switch";
 import { toast } from "@/components/ui/Feedback";
 import { abFetch, errorText } from "../_lib/api";
 import { durationValid, MAX_DAYS, MIN_DAYS, toLocalInput } from "../_lib/draft";
-import type { AbTestDetails } from "../_lib/types";
+import { toPayload, withGone, type Selection } from "../_lib/campaigns";
+import type { AbTestDetails, Campaign, ProductDetails } from "../_lib/types";
+import { CampaignsInfo } from "./CampaignsInfo";
 
 type Props = {
   test: AbTestDetails;
@@ -18,7 +20,15 @@ type Props = {
   onSaved: (test: AbTestDetails) => void;
 };
 
-/** Name and notes always; start, duration and the winner rule while the test is not over. */
+function initialSelection(test: AbTestDetails): Selection {
+  if (test.campaigns) return test.campaigns.map((c) => c.id);
+  // A running test counts the campaigns it started with, even if new ones appeared since.
+  return test.status === "running" ? test.campaign_ids : null;
+}
+
+const selectionKey = (selection: Selection) => (selection === null ? "all" : [...selection].sort((a, b) => a - b).join(","));
+
+/** Name and notes always; start, duration, campaigns and the winner rule while the test is not over. */
 export function EditTestModal({ test, jwt, t, onClose, onSaved }: Props) {
   const isOpen = test.status === "scheduled" || test.status === "running";
   const [name, setName] = useState(test.name);
@@ -26,8 +36,28 @@ export function EditTestModal({ test, jwt, t, onClose, onSaved }: Props) {
   const [applyWinner, setApplyWinner] = useState(test.apply_winner);
   const [duration, setDuration] = useState(test.duration_days);
   const [startAt, setStartAt] = useState(test.start_at ? toLocalInput(new Date(test.start_at)) : "");
+  const [selection, setSelection] = useState<Selection>(() => initialSelection(test));
+  const [campaigns, setCampaigns] = useState<Campaign[] | null>(null);
+  const [campaignsError, setCampaignsError] = useState<string | null>(null);
+  const [campaignsLoading, setCampaignsLoading] = useState(test.actions.edit_campaigns);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!test.actions.edit_campaigns) return;
+    let alive = true;
+    abFetch<ProductDetails>(jwt, `/products/${test.nm_id}`)
+      .then((data) => {
+        if (!alive) return;
+        setCampaigns(withGone(data.campaigns, test.campaigns));
+        setCampaignsError(data.campaigns_error);
+      })
+      .catch((e) => alive && setCampaignsError(errorText(e, t)))
+      .finally(() => alive && setCampaignsLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [jwt, t, test.actions.edit_campaigns, test.nm_id, test.campaigns]);
 
   const save = async () => {
     setError("");
@@ -51,6 +81,15 @@ export function EditTestModal({ test, jwt, t, onClose, onSaved }: Props) {
         return;
       }
       body.start_at = date.toISOString();
+    }
+    if (campaigns && !campaignsError && selectionKey(selection) !== selectionKey(initialSelection(test))) {
+      if (selection !== null && selection.length === 0) {
+        setError(t("abTests.campaignsPickNone"));
+        return;
+      }
+      // A running test needs the exact list; before the start "all" is worked out at launch.
+      const ids = selection ?? (test.status === "running" ? campaigns.filter((c) => !c.gone).map((c) => c.id) : null);
+      body.campaigns = ids === null ? null : toPayload(ids, campaigns);
     }
     setSaving(true);
     try {
@@ -101,6 +140,17 @@ export function EditTestModal({ test, jwt, t, onClose, onSaved }: Props) {
               onChange={(e) => setDuration(e.target.valueAsNumber)}
             />
           </Field>
+        )}
+        {test.actions.edit_campaigns && (
+          <CampaignsInfo
+            campaigns={campaigns}
+            error={campaignsError}
+            loading={campaignsLoading}
+            selection={selection}
+            onChange={setSelection}
+            t={t}
+            note={test.status === "running" ? t("abTests.campaignsEditNote") : undefined}
+          />
         )}
         {isOpen && (
           <div className="flex items-start justify-between gap-4 rounded-lg bg-neutral-50 px-4 py-3">

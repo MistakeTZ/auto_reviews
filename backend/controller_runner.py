@@ -14,7 +14,7 @@ from processor.services.spam.spam_service import SpamService
 from processor.services.spam.event_service import ChatEventService
 from processor.services.subscriptions.subscription_service import SubscriptionService
 from processor.services.products.sync_service import ProductSyncService
-from processor.services.ab_tests.ab_service import AbTestService
+from processor.services.ab_tests.ab_service import AbTestService, ensure_schema as ensure_ab_schema
 from processor.controllers.registry import ControllerRegistry
 
 logger = logging.getLogger("controller_runner")
@@ -31,6 +31,7 @@ class ControllerRunner:
 
     def _run_migrations(self):
         Base.metadata.create_all(bind=engine)
+        ensure_ab_schema(engine)
         try:
             inspector = inspect(engine)
             with engine.connect() as conn:

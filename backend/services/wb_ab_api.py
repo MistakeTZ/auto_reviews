@@ -299,11 +299,12 @@ class WBAbClient:
         found.sort(key=lambda c: (c["status"] != ACTIVE_CAMPAIGN, c["id"]))
         return found
 
-    async def nm_stats_by_date(
+    async def campaign_stats_by_date(
         self, campaign_ids: Sequence[int], date_from: date, date_to: date
-    ) -> Dict[int, Dict[str, Dict]]:
-        """Cumulative ad totals per product and day: {nm_id: {"2026-12-05": {...}}}."""
-        result: Dict[int, Dict[str, Dict]] = {}
+    ) -> Dict[int, Dict[int, Dict[str, Dict]]]:
+        """Cumulative ad totals per campaign, product and day:
+        {campaign_id: {nm_id: {"2026-12-05": {...}}}}."""
+        result: Dict[int, Dict[int, Dict[str, Dict]]] = {}
         for chunk in _chunks(list(campaign_ids), 50):
             response = await self._request(
                 "GET",
@@ -316,6 +317,11 @@ class WBAbClient:
             )
             body = self._json(response)
             for advert in body if isinstance(body, list) else []:
+                try:
+                    advert_id = int(advert.get("advertId") or 0)
+                except (TypeError, ValueError):
+                    continue
+                per_nm = result.setdefault(advert_id, {})
                 for day in advert.get("days") or []:
                     day_key = str(day.get("date") or "")[:10]
                     if not day_key:
@@ -326,7 +332,7 @@ class WBAbClient:
                                 nm_id = int(nm.get("nmId") or 0)
                             except (TypeError, ValueError):
                                 continue
-                            bucket = result.setdefault(nm_id, {}).setdefault(
+                            bucket = per_nm.setdefault(nm_id, {}).setdefault(
                                 day_key, {"views": 0, "clicks": 0, "atbs": 0, "orders": 0, "spend": 0.0}
                             )
                             for src, dst in STATS_KEYS:
